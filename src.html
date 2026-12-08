@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Recap — YouTube & WhatsApp ilin xülasəsi</title>
+<title>Recap — WhatsApp, iMessage, Telegram, Instagram & YouTube ilin xülasəsi</title>
 <style>
   /*__FONTS__*/
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -168,13 +168,13 @@
 <main id="home">
   <div class="logo"><i></i><i></i> Recap</div>
   <h1>Sənin ilin,<br><span>öz Wrapped-in.</span></h1>
-  <p class="lead">WhatsApp yazışmalarını və ya YouTube tarixçəni bura at — Spotify Wrapped kimi hekayə şəklində ilin xülasəsini görəcəksən.</p>
+  <p class="lead">WhatsApp, iMessage, Telegram, Instagram yazışmalarını və ya YouTube tarixçəni bura at — Spotify Wrapped kimi hekayə şəklində ilin xülasəsini görəcəksən.</p>
   <div class="privacy">🔒 Fayl heç yerə yüklənmir — hər şey bu brauzerin içində hesablanır.</div>
 
   <label class="drop" id="drop">
     <b>Faylını bura at</b>
-    <small>WhatsApp <code>ChatStorage.sqlite</code> · YouTube Takeout <code>.zip</code> / <code>watch-history.json</code></small>
-    <input type="file" id="file" multiple accept=".zip,.json,.sqlite,.db,application/zip,application/json,application/octet-stream,*/*">
+    <small>WhatsApp <code>ChatStorage.sqlite</code> · iMessage <code>chat.db</code> (+ <code>.vcf</code>) · Telegram <code>result.json</code> · Instagram <code>.zip</code> · YouTube Takeout <code>.zip</code></small>
+    <input type="file" id="file" multiple accept=".zip,.json,.sqlite,.db,.vcf,text/vcard,application/zip,application/json,application/octet-stream,*/*">
   </label>
   <div class="opts">
     <span>İl: <select id="year"></select></span>
@@ -189,8 +189,41 @@
         <li>WhatsApp-dan tam çıx: <b>Cmd + Q</b> (son mesajlar fayla yazılsın).</li>
         <li>Finder-də <b>Cmd + Shift + G</b> bas və yapışdır:<br><span class="cpw"><code class="cp">~/Library/Group Containers/group.net.whatsapp.WhatsApp.shared/</code><button type="button" class="cpb">Kopyala</button></span></li>
         <li><code>ChatStorage.sqlite</code> faylını bu səhifəyə <b>sürüklə</b> (Finder-dən brauzerə sürükləmək faylı yerindən tərpətmir).</li>
+        <li><b>Tövsiyə:</b> eyni qovluqdakı <code>ContactsV2.sqlite</code>-ı da birlikdə at (Cmd ilə ikisini seç). WhatsApp eyni adamı qrupda iki fərqli ID ilə saxlaya bilir; bu fayl onları birləşdirir və adları göstərir.</li>
       </ol>
       <p>Mac tətbiqində tarixçə tətbiqi telefona bağladığın tarixdən başlayır. Telefon iPhone və ya Android ola bilər — fərqi yoxdur.</p>
+    </details>
+    <details>
+      <summary><span class="ic" style="background:#0a84ff">💬</span> iMessage yazışmalarını necə yükləyim?</summary>
+      <ol>
+        <li>Mac-də Messages tətbiqində iCloud-da Mesajlar açıq olmalıdır (tarixçə Mac-ə endirilsin).</li>
+        <li>Messages-dən tam çıx: <b>Cmd + Q</b>.</li>
+        <li>Finder-də <b>Cmd + Shift + G</b> bas və yapışdır:<br><span class="cpw"><code class="cp">~/Library/Messages/</code><button type="button" class="cpb">Kopyala</button></span></li>
+        <li><code>chat.db</code> faylını bu səhifəyə <b>sürüklə</b>.</li>
+        <li><b>Adlar üçün (istəyə görə):</b> Contacts tətbiqində <b>Cmd + A</b> → <b>File → Export → Export vCard…</b> və alınan <code>.vcf</code> faylını da bura at (chat.db ilə birlikdə və ya ondan əvvəl). Olmasa, nömrələrin son 4 rəqəmi göstərilir.</li>
+      </ol>
+      <p>Səsli mesajların müddəti chat.db-də yoxdur, ona görə yalnız sayı göstərilir. Reaksiyalar (tapback) mesaj sayılmır.</p>
+    </details>
+    <details>
+      <summary><span class="ic" style="background:#2aabee">✈</span> Telegram yazışmalarını necə yükləyim?</summary>
+      <ol>
+        <li>Kompüterdə Telegram aç: <b>Telegram Desktop</b>-da <b>Settings → Advanced → Export Telegram data</b>. Mac App Store-dakı Telegram tətbiqində də eyni <b>Export Telegram Data</b> pəncərəsi var.</li>
+        <li><b>Personal chats</b> və <b>Private groups</b> seç, bütün media qutularını <b>söndür</b> (fayl kiçik olsun).</li>
+        <li>Format: <b>Machine-readable JSON</b> → Export.</li>
+        <li>Alınan qovluqdakı <code>result.json</code> faylını bura at.</li>
+      </ol>
+      <p>Mac App Store tətbiqinin ixracında media söndürülübsə, səsli mesaj və şəkillər ayırd edilmir — o slayd göstərilmir. Telegram Desktop media növünü media olmadan da yazır.</p>
+      <p>Tək söhbətin ixracı da işləyir (söhbət menyusu → Export chat history → JSON); bir neçə <code>result.json</code>-u birlikdə atmaq olar.</p>
+    </details>
+    <details>
+      <summary><span class="ic" style="background:linear-gradient(135deg,#fcaf45,#e1306c 55%,#833ab4)">◎</span> Instagram mesajlarını necə yükləyim?</summary>
+      <ol>
+        <li>Instagram-da: <b>Settings → Accounts Center → Your information and permissions → Download your information</b>.</li>
+        <li><b>Download or transfer information</b> → hesabını seç → <b>Some of your information</b> → yalnız <b>Messages</b>-i seç.</li>
+        <li><b>Download to device</b> → Date range: <b>All time</b> (və ya lazım olan il) → Format: <b>JSON</b> → Media quality: <b>Low</b> → <b>Create files</b>.</li>
+        <li>Hazır olanda (bir neçə dəqiqə – bir neçə saat) email gələcək. Endirdiyin <code>.zip</code>-i açmadan bura at; bir neçə hissədirsə, hamısını birlikdə.</li>
+      </ol>
+      <p>Reaksiyalar və "liked a message" kimi bildirişlər mesaj sayılmır. Səsli mesajların müddəti ixracda yoxdur — yalnız sayı.</p>
     </details>
     <details>
       <summary><span class="ic" style="background:#ff0033">▶</span> YouTube tarixçəsini necə yükləyim?</summary>
@@ -210,7 +243,7 @@
     <svg viewBox="0 0 24 24" width="18" height="18" aria-label="LinkedIn"><rect width="24" height="24" rx="5" fill="#0a66c2"/>
       <path fill="#fff" d="M7.1 9.5h2.6V18H7.1zM8.4 5.3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.3 9.5h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.8 0 3.3 1.8 3.3 4.2V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.6z"/></svg>
   </a>
-  <p class="foot">Bu səhifə YouTube, Google, WhatsApp və ya Meta ilə əlaqəli deyil və onların rəsmi məhsulu deyil.
+  <p class="foot">Bu səhifə YouTube, Google, WhatsApp, Instagram, Meta, Apple və ya Telegram ilə əlaqəli deyil və onların rəsmi məhsulu deyil.
     Fayllar serverə göndərilmir; video şəkilləri YouTube-un öz serverindən göstərilir. SQLite oxuyucusu: sql.js (MIT).</p>
 </main>
 
@@ -317,43 +350,84 @@ async function zipEntries(file) {
 const isSqlite = u8 => new TextDecoder().decode(u8.slice(0, 15)) === 'SQLite format 3';
 const isWatch = a => Array.isArray(a) && a.some(x => /[?&]v=/.test(x?.titleUrl || ''));
 
+const CONTACTS = new Map(); // .vcf-dən: telefon/email → ad (iMessage üçün)
 async function handleFiles(files) {
   const year = +$('#year').value;
   try {
-    let watch = null, search = null, db = null;
+    let watch = null, search = null, db = null, dbKind = null;
+    const tg = [], ig = [], book = CONTACTS; let igMe = null;
+    const takeJson = (obj, name) => {
+      if (isInstagram(obj)) ig.push(obj);
+      else if (isTelegram(obj)) tg.push(obj);
+      else if (isWatch(obj)) watch = obj;
+      else if (Array.isArray(obj) && obj.some(x => /search_query=/.test(x?.titleUrl || ''))) search = obj;
+      else throw new Error(`"${name}" tanınmadı: nə YouTube tarixçəsinə, nə Telegram, nə də Instagram ixracına oxşayır.`);
+    };
     for (const f of files) {
       const head = new Uint8Array(await f.slice(0, 16).arrayBuffer());
       if (head[0] === 0x50 && head[1] === 0x4b) {
         setStatus('<span class="spin"></span>ZIP açılır…');
-        const ents = (await zipEntries(f)).filter(e => /\.json$/i.test(e.name) && /youtube/i.test(e.name));
+        const all = await zipEntries(f);
+        const tgE = all.filter(e => /(^|\/)result\.json$/i.test(e.name));
+        for (const e of tgE) { try { const o = JSON.parse(utf8.decode(await e.read())); if (isTelegram(o)) tg.push(o); } catch {} }
+        if (tgE.length && tg.length) continue;
+        // Instagram: .../messages/inbox/<söhbət>/message_N.json (+ profil adı personal_information.json-da)
+        const igE = all.filter(e => /(^|\/)messages\/inbox\/[^/]+\/message_\d+\.json$/i.test(e.name));
+        if (igE.length) {
+          setStatus(`<span class="spin"></span>Instagram söhbətləri oxunur… (${igE.length})`);
+          for (const e of igE) { try { const o = JSON.parse(utf8.decode(await e.read())); if (isInstagram(o)) ig.push(o); } catch {} }
+          const pi = all.find(e => /personal_information\/personal_information\.json$/i.test(e.name));
+          if (pi) try { const o = JSON.parse(utf8.decode(await pi.read())); igMe = o.profile_user?.[0]?.string_map_data?.Name?.value || igMe; } catch {}
+          continue;
+        }
+        if (all.some(e => /(^|\/)messages\/inbox\/[^/]+\/message_\d+\.html$/i.test(e.name)))
+          throw new Error('Bu Instagram ixracı HTML formatındadır. Yenidən yüklə və formatı JSON seç.');
+        const ents = all.filter(e => /\.json$/i.test(e.name) && /youtube/i.test(e.name));
         // ən böyük JSON-lardan başlayıb baxış və axtarış tarixçəsini tap
         for (const e of ents.sort((a,b) => b.size - a.size)) {
           if (watch && search) break;
-          let arr; try { arr = JSON.parse(new TextDecoder().decode(await e.read())); } catch { continue; }
+          let arr; try { arr = JSON.parse(utf8.decode(await e.read())); } catch { continue; }
           if (!watch && isWatch(arr)) watch = arr;
           else if (!search && Array.isArray(arr) && arr.some(x => /search_query=/.test(x?.titleUrl || ''))) search = arr;
         }
-        if (!watch) throw new Error('ZIP-in içində YouTube baxış tarixçəsi (JSON) tapılmadı. Takeout-da history formatını JSON seçdiyinə əmin ol.');
+        if (!watch) throw new Error('ZIP-in içində YouTube baxış tarixçəsi (JSON), Telegram result.json və ya Instagram mesajları tapılmadı. Takeout-da history formatını JSON seçdiyinə əmin ol.');
       } else if (isSqlite(head)) {
-        db = f;
+        setStatus('<span class="spin"></span>Baza açılır…');
+        const d = await openDb(new Uint8Array(await f.arrayBuffer()));
+        if (!d.kind) { d.db.close(); throw new Error(`"${f.name}" WhatsApp ChatStorage.sqlite və ya iMessage chat.db-yə oxşamır.`); }
+        if (d.kind === 'wac') { waContactsLoad(d); d.db.close(); continue; }
+        db?.db.close(); db = d; dbKind = d.kind;
+      } else if (/\.vcf$/i.test(f.name) || utf8.decode(head).startsWith('BEGIN:VCARD')) {
+        parseVcf(await f.text(), book);
       } else {
         setStatus('<span class="spin"></span>Fayl oxunur…');
-        let arr; try { arr = JSON.parse(await f.text()); } catch { throw new Error(`"${f.name}" tanınmadı. YouTube Takeout zip/json və ya WhatsApp ChatStorage.sqlite at.`); }
-        if (isWatch(arr)) watch = arr;
-        else if (Array.isArray(arr) && arr.some(x => /search_query=/.test(x?.titleUrl || ''))) search = arr;
-        else throw new Error('Bu JSON YouTube baxış tarixçəsinə oxşamır.');
+        let obj; try { obj = JSON.parse(await f.text()); } catch { throw new Error(`"${f.name}" tanınmadı. WhatsApp ChatStorage.sqlite, iMessage chat.db, Telegram result.json və ya YouTube Takeout zip/json at.`); }
+        takeJson(obj, f.name);
       }
     }
-    if (db) {
-      setStatus('<span class="spin"></span>WhatsApp yazışmaları hesablanır… (böyük fayllarda 10–20 saniyə)');
+    const show = async (label, load, src, hint) => {
+      setStatus(`<span class="spin"></span>${label} hesablanır… (böyük fayllarda 10–20 saniyə)`);
       await new Promise(r => setTimeout(r, 30));
-      const D = await waStats(new Uint8Array(await db.arrayBuffer()), year);
-      setStatus(''); play(waSlides(D), { name: 'Chat Recap ' + year, dot: '#25d366' });
+      const D = chatStats(load(), year, hint);
+      setStatus(''); play(waSlides(D, src), { name: `${CHAT_THEMES[src].name} Recap ${year}`, dot: CHAT_THEMES[src].dot });
+    };
+    if (db) {
+      try {
+        if (dbKind === 'wa') await show('WhatsApp yazışmaları', () => waLoad(db, year), 'wa', ' — Mac tətbiqi yalnız telefona bağlandığı tarixdən sonrakı mesajları saxlayır');
+        else await show('iMessage yazışmaları', () => imLoad(db, year, book), 'im', '');
+      } finally { db.db.close(); }
+    } else if (ig.length) {
+      await show('Instagram yazışmaları', () => igLoad(ig, year, igMe), 'ig', '');
+    } else if (tg.length) {
+      await show('Telegram yazışmaları', () => tgLoad(tg, year), 'tg', '');
     } else if (watch) {
       setStatus('<span class="spin"></span>YouTube tarixçəsi hesablanır…');
       await new Promise(r => setTimeout(r, 30));
       const D = ytStats(watch, search || [], year);
       setStatus(''); play(ytSlides(D), { name: 'YouTube Recap ' + year, dot: '#ff0033' });
+    } else if (book.size || WA_CONTACTS.lid.size) {
+      setStatus(book.size ? `✓ ${book.size} kontakt oxundu. İndi <code>chat.db</code>-ni də at (və ya ikisini birlikdə).`
+        : `✓ WhatsApp kontaktları oxundu. İndi <code>ChatStorage.sqlite</code>-ı da at (və ya ikisini birlikdə).`);
     }
   } catch (e) {
     console.error(e);
@@ -562,18 +636,40 @@ function protoName(s) { // ZFIRSTNAME "+<base64 protobuf>" formatında ola bilə
 }
 const EMOJI = /\p{Extended_Pictographic}️?\p{Emoji_Modifier}?(?:‍\p{Extended_Pictographic}️?\p{Emoji_Modifier}?)*|[\u{1F1E6}-\u{1F1FF}]{2}/gu;
 
-async function waStats(u8, YEAR) {
+async function openDb(u8) {
   const SQL = await sqlEngine();
   const db = new SQL.Database(u8);
   const q = (sql, params=[]) => { const st = db.prepare(sql); st.bind(params); const out = []; while (st.step()) out.push(st.get()); st.free(); return out; };
   const has = t => q("SELECT 1 FROM sqlite_master WHERE name=?", [t]).length > 0;
-  if (!has('ZWAMESSAGE') || !has('ZWACHATSESSION')) { db.close(); throw new Error('Bu SQLite faylı WhatsApp ChatStorage-a oxşamır.'); }
+  const cols = t => new Set(q(`PRAGMA table_info(${t})`).map(r => r[1]));
+  const kind = has('ZWAMESSAGE') && has('ZWACHATSESSION') ? 'wa' : has('ZWAADDRESSBOOKCONTACT') ? 'wac'
+    : has('message') && has('chat') && has('chat_message_join') && has('handle') ? 'im' : null;
+  return { db, q, has, cols, kind };
+}
 
+/* ---- WhatsApp kontaktları (eyni qovluqdakı ContactsV2.sqlite, istəyə görə) ----
+   WhatsApp gizlilik ID-lərinə (@lid) keçib: eyni adam qrupda həm köhnə nömrə, həm də @lid sətri ilə ola bilər.
+   ChatStorage-da bu ikisini birləşdirən heç nə yoxdur; əlaqə (və adlar) ContactsV2-dədir. */
+const WA_CONTACTS = { lid: new Map(), name: new Map() };
+function waContactsLoad({ q, cols }) {
+  const c = cols('ZWAADDRESSBOOKCONTACT'), col = k => c.has(k) ? k : 'NULL';
+  for (const [lid, jid, full, given, biz] of q(`SELECT ${col('ZLID')}, ${col('ZWHATSAPPID')}, ${col('ZFULLNAME')}, ${col('ZGIVENNAME')}, ${col('ZBUSINESSNAME')} FROM ZWAADDRESSBOOKCONTACT`)) {
+    if (lid && jid) WA_CONTACTS.lid.set(lid, jid);
+    const n = (full || given || biz || '').trim();
+    if (n) { if (jid) WA_CONTACTS.name.set(jid, n); if (lid) WA_CONTACTS.name.set(lid, n); }
+  }
+}
+
+/* ---- WhatsApp (Mac ChatStorage.sqlite) → ümumi mesaj siyahısı ---- */
+function waLoad({ q, has, cols }, YEAR) {
   const book = new Map(q("SELECT ZCONTACTJID, ZPARTNERNAME FROM ZWACHATSESSION WHERE ZSESSIONTYPE=0 AND ZPARTNERNAME<>''"));
   const push = has('ZWAPROFILEPUSHNAME') ? new Map(q("SELECT ZJID, ZPUSHNAME FROM ZWAPROFILEPUSHNAME WHERE ZPUSHNAME<>''")) : new Map();
-  const who = (jid, first) => {
-    if (!jid) return 'Naməlum';
-    let n = book.get(jid) || push.get(jid) || protoName(first) || '+' + jid.split('@')[0].slice(-4);
+  const canon = jid => WA_CONTACTS.lid.get(jid) || jid; // @lid → nömrə JID-i (ContactsV2 varsa)
+  const who = (raw, first) => {
+    if (!raw) return 'Naməlum';
+    const jid = canon(raw);
+    let n = book.get(jid) || WA_CONTACTS.name.get(jid) || WA_CONTACTS.name.get(raw) || push.get(jid) || push.get(raw) || protoName(first)
+      || (jid.endsWith('@lid') ? 'Gizli üzv …' : '+…') + jid.split('@')[0].slice(-4); // @lid rəqəmləri telefon nömrəsi deyil
     return /^‎?You$/.test(n) ? 'Sən' : n;
   };
   const from = new Date(YEAR, 0, 1) / 1000 - APPLE, to = new Date(YEAR + 1, 0, 1) / 1000 - APPLE;
@@ -583,15 +679,188 @@ async function waStats(u8, YEAR) {
     LEFT JOIN ZWAGROUPMEMBER gm ON gm.Z_PK = m.ZGROUPMEMBER
     LEFT JOIN ZWAMEDIAITEM mi ON mi.Z_PK = m.ZMEDIAITEM
     WHERE s.ZSESSIONTYPE IN (0,1) AND m.ZMESSAGEDATE >= ? AND m.ZMESSAGEDATE < ? ORDER BY m.ZMESSAGEDATE`, [from, to]);
-  db.close();
 
   const msgs = [];
   for (const [date, me, type, text, chat, stype, cname, jid, first, dur] of rows) {
     if (!COUNTED.has(type)) continue;
     msgs.push({ t: new Date((date + APPLE) * 1000), me: !!me, type, text: text || '', chat, group: stype === 1, cname,
-      sender: stype === 1 && !me ? who(jid, first) : (me ? 'Sən' : cname), dur: dur || 0 });
+      sender: stype === 1 && !me ? who(jid, first) : (me ? 'Sən' : cname), sid: jid ? canon(jid) : undefined, dur: dur || 0 });
   }
-  if (!msgs.length) throw new Error(`${YEAR}-ci il üçün mesaj tapılmadı. Yuxarıdan başqa il seç — Mac tətbiqi yalnız telefona bağlandığı tarixdən sonrakı mesajları saxlayır.`);
+  // qrup üzvləri: ZISACTIVE=1 olanlar. Bu ilki yazanları yox, indiki üzvləri sayır
+  if (has('ZWAGROUPMEMBER') && cols('ZWAGROUPMEMBER').has('ZISACTIVE')) {
+    // Sən də siyahıda ola bilərsən (yeni versiyalarda öz @lid-inlə). Öz ID-lərini tap ki, iki dəfə sayılmayasan:
+    // 1) öz nömrən: fərdi söhbətlərdə sənə gələn mesajların ZTOJID-i
+    const self = new Set(q(`SELECT m.ZTOJID FROM ZWAMESSAGE m JOIN ZWACHATSESSION s ON s.Z_PK = m.ZCHATSESSION
+      WHERE s.ZSESSIONTYPE = 0 AND m.ZISFROMME = 0 AND m.ZTOJID LIKE '%@%' GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1`).map(r => r[0]));
+    // 2) öz @lid-in: sənin mesajların heç vaxt üzv sətrinə bağlanmır — heç nə yazmamış, amma qrupların yarısından çoxunda olan ID
+    const authored = new Set(q(`SELECT DISTINCT g.ZMEMBERJID FROM ZWAMESSAGE m JOIN ZWAGROUPMEMBER g ON g.Z_PK = m.ZGROUPMEMBER`).map(r => r[0]));
+    const nGroups = q(`SELECT COUNT(*) FROM ZWACHATSESSION WHERE ZSESSIONTYPE = 1`)[0][0];
+    const silent = q(`SELECT ZMEMBERJID, COUNT(DISTINCT ZCHATSESSION) n FROM ZWAGROUPMEMBER WHERE ZISACTIVE = 1 GROUP BY 1 ORDER BY n DESC LIMIT 20`)
+      .find(([j]) => !authored.has(j));
+    if (silent && silent[1] >= 3 && silent[1] >= nGroups / 2) self.add(silent[0]);
+    const selfC = new Set([...self].map(canon));
+    const sets = new Map();
+    q(`SELECT ZCHATSESSION, ZMEMBERJID FROM ZWAGROUPMEMBER WHERE ZISACTIVE = 1`).forEach(([c, j]) => {
+      const k = canon(j); if (!selfC.has(k)) (sets.get(c) || sets.set(c, new Set()).get(c)).add(k); });
+    msgs.members = new Map([...sets].map(([c, st]) => [c, st.size + 1])); // + sən (bir dəfə)
+  }
+  return msgs;
+}
+
+/* ---- iMessage (Mac ~/Library/Messages/chat.db) ---- */
+// Yeni macOS-larda mətn çox vaxt `text`-də yox, `attributedBody` (NSAttributedString typedstream) içindədir
+function typedText(b) {
+  if (!b || !b.length) return '';
+  const key = [0x4e,0x53,0x53,0x74,0x72,0x69,0x6e,0x67]; // "NSString"
+  let i = -1;
+  outer: for (let p = 0; p + key.length < b.length; p++) { for (let k = 0; k < key.length; k++) if (b[p+k] !== key[k]) continue outer; i = p + key.length; break; }
+  if (i < 0) return '';
+  const plus = b.indexOf(0x2b, i); if (plus < 0 || plus - i > 8) return '';
+  let p = plus + 1, len = b[p++];
+  if (len === 0x81) { len = b[p] | b[p+1] << 8; p += 2; }
+  else if (len === 0x82) { len = b[p] | b[p+1] << 8 | b[p+2] << 16 | b[p+3] << 24; p += 4; }
+  return utf8.decode(b.subarray(p, p + len));
+}
+const phoneKey = s => { const d = String(s).replace(/\D/g, ''); return d.length >= 7 ? 'p' + d.slice(-9) : null; };
+const handleKey = h => !h ? null : h.includes('@') ? 'e' + h.trim().toLowerCase() : phoneKey(h);
+// Kontaktlar: Contacts tətbiqi → hamısını seç → File → Export → vCard (.vcf)
+function parseVcf(txt, book = new Map()) {
+  const lines = txt.replace(/\r\n/g, '\n').replace(/\n[ \t]/g, '').split('\n');
+  let fn = '', n = '', keys = [];
+  const unesc = s => s.replace(/\\([,;\\])/g, '$1').replace(/\\n/gi, ' ').trim();
+  for (const l of lines) {
+    const m = /^(?:item\d+\.)?([A-Z-]+)((?:;[^:]*)?):(.*)$/i.exec(l); if (!m) continue;
+    const k = m[1].toUpperCase(), v = m[3];
+    if (k === 'BEGIN') { fn = ''; n = ''; keys = []; }
+    else if (k === 'FN') fn = unesc(v);
+    else if (k === 'N') n = v.split(';').slice(0, 2).reverse().map(unesc).filter(Boolean).join(' ');
+    else if (k === 'ORG' && !fn) fn = unesc(v.split(';')[0]);
+    else if (k === 'TEL') keys.push(phoneKey(v));
+    else if (k === 'EMAIL') keys.push('e' + v.trim().toLowerCase());
+    else if (k === 'END') { const name = fn || n; if (name) keys.filter(Boolean).forEach(x => book.has(x) || book.set(x, name)); }
+  }
+  return book;
+}
+function imLoad({ q, cols }, YEAR, book) {
+  const mc = cols('message'), ac = cols('attachment');
+  // kontakt yoxdursa: email olduğu kimi, telefon nömrəsi → son 4 rəqəm, SMS göndərən adı/qısa nömrə (Bank, 8xxx) olduğu kimi
+  const name = h => (h && book.get(handleKey(h))) || (!h ? 'Naməlum' : h.includes('@') || h.replace(/\D/g, '').length < 7 ? h : '…' + h.replace(/\D/g, '').slice(-4));
+  // tarix: köhnə macOS saniyə, yenilər nanosaniyə (2001-01-01-dən)
+  const secs = `(CASE WHEN m.date > 1e11 THEN m.date / 1e9 ELSE m.date END)`;
+  const from = new Date(YEAR, 0, 1) / 1000 - APPLE, to = new Date(YEAR + 1, 0, 1) / 1000 - APPLE;
+  const members = new Map();
+  q(`SELECT j.chat_id, h.id FROM chat_handle_join j JOIN handle h ON h.ROWID = j.handle_id`)
+    .forEach(([c, h]) => (members.get(c) || members.set(c, []).get(c)).push(h));
+  const att = `(SELECT ${ac.has('is_sticker') ? "CASE WHEN a.is_sticker THEN 'sticker' ELSE a.mime_type END" : 'a.mime_type'}
+      FROM message_attachment_join x JOIN attachment a ON a.ROWID = x.attachment_id WHERE x.message_id = m.ROWID LIMIT 1)`;
+  const rows = q(`SELECT ${secs}, m.is_from_me, m.text, m.attributedBody, c.ROWID, c.style, c.display_name, c.chat_identifier, h.id,
+      ${mc.has('is_audio_message') ? 'm.is_audio_message' : '0'}, ${mc.has('date_retracted') ? 'm.date_retracted' : '0'},
+      ${mc.has('cache_has_attachments') ? `CASE WHEN m.cache_has_attachments THEN ${att} END` : att}
+    FROM message m JOIN chat_message_join cm ON cm.message_id = m.ROWID JOIN chat c ON c.ROWID = cm.chat_id
+    LEFT JOIN handle h ON h.ROWID = m.handle_id
+    WHERE ${secs} >= ? AND ${secs} < ?
+      ${mc.has('associated_message_type') ? 'AND m.associated_message_type = 0' : ''} ${mc.has('item_type') ? 'AND m.item_type = 0' : ''}
+    ORDER BY 1`, [from, to]);
+  const msgs = [];
+  for (const [date, me, text, body, chat, style, dname, ident, hid, audio, retracted, mime] of rows) {
+    const group = style === 43;
+    const cname = group ? (dname || (members.get(chat) || []).slice(0, 3).map(name).join(', ') || 'Qrup') : name(ident);
+    const txt = (text ?? typedText(body)).replace(/￼/g, '').trim();
+    const mt = String(mime || '');
+    const type = retracted ? T.DELETED : audio || mt.startsWith('audio/') ? T.VOICE : mt === 'sticker' ? T.STICKER
+      : mt === 'image/gif' ? T.GIF : mt.startsWith('image/') ? T.IMAGE : mt.startsWith('video/') ? T.VIDEO
+      : mt && !txt ? T.DOC : T.TEXT;
+    msgs.push({ t: new Date((date + APPLE) * 1000), me: !!me, type, text: txt, chat: 'i' + chat, group, cname,
+      sender: me ? 'Sən' : group ? name(hid) : cname, sid: hid ?? undefined, dur: null });
+  }
+  msgs.members = new Map([...members].map(([c, hs]) => ['i' + c, hs.length + 1])); // + sən
+  return msgs;
+}
+
+/* ---- Telegram (Desktop → Export chat history → JSON) ---- */
+const isTelegram = o => o && typeof o === 'object' && !Array.isArray(o) && (Array.isArray(o.chats?.list) || (Array.isArray(o.messages) && 'type' in o));
+function tgLoad(exports, YEAR) {
+  const chats = exports.flatMap(o => o.chats?.list || [o]);
+  // Telegram Desktop: from_id "user123"; macOS tətbiqi: 123 (rəqəm) — ikisini eyni formaya sal
+  const uid = id => id == null ? null : String(id).replace(/^user/, '');
+  const myIds = new Set(exports.map(o => uid(o.personal_information?.user_id)).filter(Boolean));
+  const DIRECT = new Set(['personal_chat']), GROUP = new Set(['private_group', 'private_supergroup', 'public_supergroup']);
+  // tək söhbət ixracında "mən" yazılmır: fərdi söhbətdə adı söhbət adından fərqli olan göndərən sənsən
+  if (!myIds.size) {
+    const votes = counter();
+    chats.filter(c => DIRECT.has(c.type)).forEach(c => new Set((c.messages || []).filter(m => m.from_id != null && m.from !== c.name).map(m => uid(m.from_id))).forEach(id => inc(votes, id)));
+    const top = topN(votes, 1)[0]; if (top) myIds.add(top[0]);
+  }
+  const plain = t => typeof t === 'string' ? t : Array.isArray(t) ? t.map(x => typeof x === 'string' ? x : x?.text || '').join('') : '';
+  const from = new Date(YEAR, 0, 1), to = new Date(YEAR + 1, 0, 1), msgs = [];
+  chats.forEach((c, ci) => {
+    const group = GROUP.has(c.type); if (!group && !DIRECT.has(c.type)) return;
+    const cname = c.name || 'Silinmiş hesab';
+    for (const m of c.messages || []) {
+      if (m.type !== 'message') continue;
+      const t = m.date_unixtime ? new Date(+m.date_unixtime * 1000) : new Date(m.date);
+      if (!(t >= from && t < to)) continue;
+      const me = myIds.has(uid(m.from_id)), mt = m.media_type;
+      const type = mt === 'voice_message' ? T.VOICE : mt === 'sticker' ? T.STICKER : mt === 'animation' ? T.GIF
+        : mt === 'video_file' || mt === 'video_message' ? T.VIDEO : m.photo ? T.IMAGE : m.location_information ? T.LOCATION
+        : m.contact_information ? T.CONTACT : m.file || mt ? T.DOC : T.TEXT;
+      msgs.push({ t, me, type, text: plain(m.text), chat: 't' + (c.id ?? ci), group, cname,
+        sender: me ? 'Sən' : group ? (m.from || 'Naməlum') : cname, sid: uid(m.from_id) ?? undefined, dur: type === T.VOICE ? m.duration_seconds || 0 : 0 });
+    }
+  });
+  return msgs.sort((a, b) => a.t - b.t);
+}
+
+/* ---- Instagram DM (Accounts Center → Download your information → JSON) ---- */
+// inbox/<söhbət>/message_N.json: { participants:[{name}], messages:[{sender_name, timestamp_ms, content, photos, ...}], title, thread_path }
+const isInstagram = o => o && !Array.isArray(o) && Array.isArray(o.participants) && Array.isArray(o.messages) && ('thread_path' in o || o.messages.some(m => 'timestamp_ms' in m));
+// Meta ixracında UTF-8 baytları latin-1 simvolları kimi yazılır ("Ã¶" → "ö", "ð\x9f\x98\x82" → 😂)
+const igFix = s => { if (typeof s !== 'string' || !/[À-ÿ]/.test(s) || /[^\u0000-ÿ]/.test(s)) return s ?? '';
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(s, c => c.charCodeAt(0))); } catch { return s; } };
+const IG_NOISE = /^(Reacted .+ to your message|.+ liked a message|Liked a message|.+ sent an attachment\.|You sent an attachment\.|.+ started a video chat|Video chat ended|.+ missed a video chat|.+ created the group\.?|.+ added .+ to the group\.?|.+ left the group\.?|.+ named the group .+)$/i;
+function igLoad(threads, YEAR, myName) {
+  // eyni söhbətin message_1, message_2… hissələrini birləşdir
+  const byPath = new Map();
+  threads.forEach((t, i) => { const k = t.thread_path || igFix(t.title) || 'i' + i; const x = byPath.get(k);
+    if (x) x.messages.push(...t.messages); else byPath.set(k, { ...t, messages: [...t.messages] }); });
+  const all = [...byPath.values()];
+  // "mən": profil adı; yoxdursa ən çox söhbətdə iştirak edən; tək fərdi söhbətdə — başlıqdan (qarşı tərəfin adı) fərqli olan
+  let me = myName && igFix(myName);
+  if (!me) {
+    const cnt = counter(); all.forEach(t => new Set(t.participants.map(p => igFix(p.name))).forEach(n => inc(cnt, n)));
+    const top = topN(cnt, 2);
+    if (all.length > 1 && top.length && (top.length < 2 || top[0][1] > top[1][1])) me = top[0][0];
+    else { const d = all.find(t => t.participants.length === 2); me = d && d.participants.map(p => igFix(p.name)).find(n => n !== igFix(d.title)); }
+  }
+  const from = +new Date(YEAR, 0, 1), to = +new Date(YEAR + 1, 0, 1), msgs = [];
+  msgs.members = new Map();
+  all.forEach((t, ti) => {
+    const group = t.participants.length > 2, key = 'g' + ti;
+    const names = t.participants.map(p => igFix(p.name));
+    const cname = igFix(t.title) || names.filter(n => n !== me).join(', ') || 'Instagram';
+    if (group) msgs.members.set(key, t.participants.length);
+    for (const m of t.messages) {
+      const ts = +m.timestamp_ms; if (!(ts >= from && ts < to)) continue;
+      const text = igFix(m.content || ''), sender = igFix(m.sender_name || '');
+      if (IG_NOISE.test(text) && !m.photos && !m.videos && !m.audio_files) continue;
+      const isMe = !!me && sender === me;
+      const type = m.is_unsent ? T.DELETED : m.audio_files ? T.VOICE : m.gifs ? T.GIF : m.sticker ? T.STICKER
+        : m.videos ? T.VIDEO : m.photos ? T.IMAGE : m.share ? T.LINK : T.TEXT;
+      msgs.push({ t: new Date(ts), me: isMe, type, text, chat: key, group, cname,
+        sender: isMe ? 'Sən' : group ? (sender || 'Naməlum') : cname, sid: sender || undefined, dur: type === T.VOICE ? null : 0 });
+    }
+  });
+  if (!me) throw new Error('Instagram ixracında sənin adını tapmaq olmadı. Bütün ixrac zip-ini (və ya bir neçə söhbət qovluğunu) birlikdə at.');
+  return msgs.sort((a, b) => a.t - b.t);
+}
+
+/* ---- ümumi statistika (bütün mesajlaşma mənbələri üçün) ---- */
+function chatStats(all, YEAR, hint = '') {
+  // fərdi söhbətdə bu il heç yazmamısansa, bu söhbət deyil — bildiriş/SMS kodu/bot. Qruplar qalır (oxumaq da iştirakdır)
+  const talked = new Set(all.filter(m => m.me && !m.group).map(m => m.chat));
+  const msgs = all.filter(m => m.group || talked.has(m.chat));
+  msgs.members = all.members;
+  if (!msgs.length) throw new Error(`${YEAR}-ci il üçün mesaj tapılmadı. Yuxarıdan başqa il seç${hint}.`);
   const mine = msgs.filter(m => m.me);
 
   const byChat = new Map(); msgs.forEach(m => (byChat.get(m.chat) || byChat.set(m.chat, []).get(m.chat)).push(m));
@@ -606,11 +875,13 @@ async function waStats(u8, YEAR) {
         startedByMe: starts ? Math.round(100 * startsMe / starts) : 0, starts, myReply: median(myRt), theirReply: median(theirRt),
         voice: ms.filter(m => m.type === T.VOICE).length });
     } else {
-      const sc = counter(); ms.forEach(m => inc(sc, m.me ? 'Sən' : m.sender));
+      // adla yox, ID ilə say: eyni adlı iki fərqli adam birləşməsin (sid yoxdursa ad)
+      const sc = counter(), nm = new Map();
+      ms.forEach(m => { const k = m.me ? 'Sən' : m.sid ?? m.sender; inc(sc, k); nm.set(k, m.me ? 'Sən' : m.sender); });
       const rank = topN(sc, 1e4).map(x => x[0]);
-      const star = topN(sc, 1e4).find(([n]) => n !== 'Sən');
+      const st0 = topN(sc, 1e4).find(([k]) => k !== 'Sən'), star = st0 && [nm.get(st0[0]), st0[1]];
       groups.push({ chat: ms[0].chat, name: ms[0].cname, count: ms.length, mine: sc.get('Sən') || 0,
-        myRank: rank.includes('Sən') ? rank.indexOf('Sən') + 1 : null, members: sc.size, star: star && { name: star[0], count: star[1] } });
+        myRank: rank.includes('Sən') ? rank.indexOf('Sən') + 1 : null, members: msgs.members?.get(ms[0].chat) || sc.size, membersExact: !!msgs.members?.get(ms[0].chat), star: star && { name: star[0], count: star[1] } });
     }
   }
   people.sort((a,b) => b.count - a.count); groups.sort((a,b) => b.count - a.count);
@@ -659,7 +930,7 @@ async function waStats(u8, YEAR) {
     daysInYear: daysOfYear(YEAR), activeDays: myDays.size, ...st, busiestDay, busiestN,
     busiestChat: { name: topN(bc, 1)[0][0], count: topN(bc, 1)[0][1] }, nightMine: mine.filter(m => m.t.getHours() < 5).length,
     emoji: topN(emoji, 9).map(([e, c]) => ({ e, c })), emojiTotal, words,
-    voiceSent: voiceMine.length, voiceMinutes: Math.round(voiceMine.reduce((a, m) => a + m.dur, 0) / 60),
+    voiceSent: voiceMine.length, voiceMinutes: voiceMine.some(m => m.dur == null) ? null : Math.round(voiceMine.reduce((a, m) => a + m.dur, 0) / 60),
     stickers: mine.filter(m => m.type === T.STICKER).length, photos: mine.filter(m => m.type === T.IMAGE).length,
     videos: mine.filter(m => m.type === T.VIDEO || m.type === T.GIF).length, deleted: mine.filter(m => m.type === T.DELETED).length,
     myReply: median(people.slice(0, 20).map(p => p.myReply).filter(x => x != null)),
@@ -680,7 +951,14 @@ async function waStats(u8, YEAR) {
   };
 }
 
-function waSlides(D) {
+// Hər mənbənin rəngləri: slaydlar WhatsApp palitrası ilə yazılıb, digərləri üçün rənglər əvəz olunur
+const CHAT_THEMES = {
+  wa: { name: 'WhatsApp', dot: '#25d366', map: {} },
+  im: { name: 'iMessage', dot: '#0a84ff', map: { '#25d366':'#0a84ff', '#062d1b':'#001a33', '#075e54':'#0b4f9c', '#dcf8c6':'#d6ebff', '#34b7f1':'#34c759', '#a8f0c6':'#9fd0ff' } },
+  ig: { name: 'Instagram', dot: '#e1306c', map: { '#25d366':'#e1306c', '#062d1b':'#2a0a1f', '#075e54':'#833ab4', '#dcf8c6':'#ffe0ec', '#34b7f1':'#fcaf45', '#a8f0c6':'#f7a8c8' } },
+  tg: { name: 'Telegram', dot: '#2aabee', map: { '#25d366':'#2aabee', '#062d1b':'#06202f', '#075e54':'#1c6e99', '#dcf8c6':'#d9f1ff', '#34b7f1':'#8be1ff', '#a8f0c6':'#a9def7' } },
+};
+function waSlides(D, src = 'wa') {
   const P = D.topPeople, G = D.topGroups;
   const peakM = D.months.indexOf(Math.max(...D.months)), peakH = D.hours.indexOf(Math.max(...D.hours)), peakW = D.wdays.indexOf(Math.max(...D.wdays));
   const sentPct = Math.round(D.sent / D.total * 100);
@@ -732,7 +1010,7 @@ function waSlides(D) {
           <div class="small">söhbətlərin ${D.seek.sought.me}%-ni sən başladırsan</div></div></div>`},
     G.length && { bg:'#34b7f1', fg:'#062d1b', html:`${blobs(['#fff',24,66,6,'34%'],['#075e54',22,-8,76])}
       <div class="kicker" data-a>İlin qrupu</div><div class="grow"></div>
-      <div class="big" data-a="2">${esc(G[0].name)}</div><div class="txt mt1" data-a="3"><b>${fmt(G[0].count)}</b> mesaj, ${G[0].members} nəfər.</div>
+      <div class="big" data-a="2">${esc(G[0].name)}</div><div class="txt mt1" data-a="3"><b>${fmt(G[0].count)}</b> mesaj, ${G[0].members} ${G[0].membersExact ? 'üzv' : 'aktiv üzv'}.</div>
       <div class="stat2 mt3" data-a="4"><div><div class="small">Sənin mesajların</div><div class="v">${fmt(G[0].mine)}</div></div>
         <div><div class="small">Qrupdakı yerin</div><div class="v">#${G[0].myRank ?? '—'}</div></div></div>
       ${G[0].star ? `<div class="txt mt3" data-a="5">⭐ Ən səs-küylü üzv: <b>${esc(G[0].star.name)}</b> (${fmt(G[0].star.count)} mesaj)</div>` : ''}<div class="grow"></div>`},
@@ -793,11 +1071,11 @@ function waSlides(D) {
       <div class="big mt2" data-a="3">${fmt(D.emoji[0].c)} dəfə</div>
       <div class="txt mt1" data-a="4">Ümumilikdə ${fmt(D.emojiTotal)} emoji göndərdin.${D.emoji.length > 1 ? ' Sonrakılar:' : ''}</div>
       <div class="emojis mt2" data-a="5">${D.emoji.slice(1,9).map(x => `<span>${x.e}<em>${fmt(x.c)}</em></span>`).join('')}</div><div class="grow"></div>`},
-    { bg:'#075e54', fg:'#fff', html:`${blobs(['#25d366',22,70,4],['#34b7f1',16,-6,84])}
+    D.voiceSent + D.photos + D.videos + D.stickers > 0 && { bg:'#075e54', fg:'#fff', html:`${blobs(['#25d366',22,70,4],['#34b7f1',16,-6,84])}
       <div class="kicker" data-a>Səs, şəkil, stiker</div><div class="grow"></div>
       <div style="font-size:8cqh" data-a="2">🎙️</div>${count(D.voiceSent,'huge','2','font-size:12cqh')}
       <div class="mid" data-a="3">səsli mesaj göndərdin</div>
-      <div class="txt mt1" data-a="4">Təxminən <b>${fmt(D.voiceMinutes)} dəqiqə</b> (${comma(D.voiceMinutes/60)} saat) danışıq.</div>
+      ${D.voiceMinutes != null ? `<div class="txt mt1" data-a="4">Təxminən <b>${fmt(D.voiceMinutes)} dəqiqə</b> (${comma(D.voiceMinutes/60)} saat) danışıq.</div>` : ''}
       <div class="stat2 mt3" data-a="5"><div><div class="small">📸 Şəkil</div><div class="v">${fmt(D.photos)}</div></div>
         <div><div class="small">🧸 Stiker</div><div class="v">${fmt(D.stickers)}</div></div>
         <div><div class="small">🎬 Video + GIF</div><div class="v">${fmt(D.videos)}</div></div>
@@ -827,7 +1105,12 @@ function waSlides(D) {
     bg: '#062d1b', fg: '#062d1b', grad: ['#25d366', '#a8f0c6', '#ffd23f'],
     lists: [['Top adamlar', P.map(x => x.name)], ['Top qruplar', G.map(x => x.name)]],
     kvs: [['Mesaj', fmt(D.total)], ['Söz', fmt(D.words)], ['Səsli mesaj', fmt(D.voiceSent)], ['İlin emojisi', D.emoji[0]?.e ?? '—']] };
-  return { slides: S.filter(Boolean), data: D, card };
+  const { map } = CHAT_THEMES[src], re = Object.keys(map).length && new RegExp(Object.keys(map).join('|'), 'gi');
+  const paint = x => re && typeof x === 'string' ? x.replace(re, c => map[c.toLowerCase()]) : x;
+  const slides = S.filter(Boolean).map(s => ({ ...s, bg: paint(s.bg), fg: paint(s.fg), html: paint(s.html) }));
+  Object.assign(card, { bg: paint(card.bg), fg: paint(card.fg), grad: card.grad.map(paint) });
+  if (src !== 'wa') card.brand = CHAT_THEMES[src].name + ' Recap';
+  return { slides, data: D, card };
 }
 
 /* ====================== PAYLAŞIM ŞƏKLİ (1080×1920) ====================== */
