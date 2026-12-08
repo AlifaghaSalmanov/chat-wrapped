@@ -1,4 +1,4 @@
-# Recap — WhatsApp və YouTube üçün öz Wrapped-in
+# Chat Wrapped — WhatsApp və YouTube üçün öz Wrapped-in
 
 WhatsApp yazışmalarını və ya YouTube tarixçəni at, Spotify Wrapped kimi hekayə şəklində ilin xülasəsini gör.
 
