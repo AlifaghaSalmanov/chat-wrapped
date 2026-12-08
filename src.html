@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Recap — YouTube & WhatsApp ilin xülasəsi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;600;800;900&display=swap');
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { min-height:100%; background:#08080b; color:#fff;
+    font-family:'Inter',system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; }
+  button, select { font:inherit; }
+
+  /* ================= GİRİŞ EKRANI ================= */
+  #home { max-width:760px; margin:0 auto; padding:56px 22px 80px; }
+  .logo { display:flex; align-items:center; gap:12px; font:700 15px 'Space Grotesk'; letter-spacing:.08em; text-transform:uppercase; opacity:.8; }
+  .logo i { width:14px; height:14px; border-radius:4px; background:linear-gradient(135deg,#ff0033,#ffc928); }
+  .logo i + i { background:linear-gradient(135deg,#25d366,#34b7f1); border-radius:50%; margin-left:-6px; }
+  h1 { font-weight:900; font-size:clamp(48px, 11vw, 92px); line-height:.9; letter-spacing:-.045em; margin:26px 0 18px; }
+  h1 span { background:linear-gradient(100deg,#ff3355,#ffc928 45%,#25d366 75%,#34b7f1); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { font-size:19px; line-height:1.5; opacity:.8; max-width:560px; }
+  .privacy { display:inline-flex; gap:10px; align-items:center; margin-top:22px; padding:10px 16px; border-radius:99px;
+    background:rgba(37,211,102,.12); color:#7ef0ad; font-weight:600; font-size:14px; }
+
+  .drop { display:block; margin-top:34px; border:2px dashed rgba(255,255,255,.22); border-radius:26px; padding:42px 22px; text-align:center;
+    cursor:pointer; transition:.2s; background:rgba(255,255,255,.03); position:relative; }
+  .drop:hover, .drop.over { border-color:#ffc928; background:rgba(255,201,40,.07); }
+  .drop b { display:block; font-size:24px; font-weight:900; letter-spacing:-.02em; }
+  .drop small { display:block; margin-top:8px; opacity:.6; font-size:14px; }
+  .drop input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+  .opts { display:flex; flex-wrap:wrap; gap:18px; margin-top:16px; font-size:14px; opacity:.85; align-items:center; }
+  .opts select { background:#1a1a22; color:#fff; border:1px solid #333; border-radius:10px; padding:6px 10px; }
+  .opts label { display:flex; gap:8px; align-items:center; cursor:pointer; }
+  #status { margin-top:18px; min-height:24px; font-weight:600; }
+  #status.err { color:#ff6b81; }
+  .spin { display:inline-block; width:16px; height:16px; border:2px solid #fff3; border-top-color:#fff; border-radius:50%;
+    animation:sp 0.8s linear infinite; vertical-align:-3px; margin-right:8px; }
+  @keyframes sp { to { transform:rotate(1turn) } }
+
+  .how { display:grid; gap:16px; margin-top:44px; }
+  details { border-radius:22px; padding:22px 24px; background:#121218; border:1px solid #22222b; }
+  details[open] { background:#15151c; }
+  summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:14px; font-weight:800; font-size:19px; }
+  summary::-webkit-details-marker { display:none; }
+  summary .ic { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-size:20px; flex:none; }
+  summary::after { content:'+'; margin-left:auto; font-size:24px; opacity:.5; }
+  details[open] summary::after { content:'–'; }
+  details ol { margin:18px 0 0 22px; line-height:1.65; font-size:15.5px; opacity:.88; }
+  details li { margin-bottom:6px; }
+  details p { margin-top:14px; font-size:14px; opacity:.65; line-height:1.55; }
+  code { background:#000; padding:2px 7px; border-radius:6px; font-size:13px; word-break:break-all; color:#ffd76a; }
+  .cpw { display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; margin:4px 0; }
+  code.cp { user-select:all; -webkit-user-select:all; cursor:text; padding:4px 9px; }
+  .cpb { border:0; border-radius:8px; padding:5px 11px; font-size:12.5px; font-weight:700; cursor:pointer;
+    background:#2a2a34; color:#fff; transition:.15s; }
+  .cpb:hover { background:#3a3a46; } .cpb.ok { background:#25d366; color:#062d1b; }
+  a.go { display:inline-block; margin:2px 0 6px; padding:9px 16px; border-radius:12px; background:#ff0033; color:#fff;
+    font-weight:800; text-decoration:none; font-size:15px; } a.go:hover { background:#ff3355; }
+  .madeby { display:inline-flex; align-items:center; gap:8px; margin-top:48px; padding:12px 18px; border-radius:14px;
+    background:#121218; border:1px solid #22222b; color:#fff; text-decoration:none; font-size:15px; transition:.2s; }
+  .madeby span { opacity:.6; } .madeby:hover { border-color:#0a66c2; background:#0a66c21a; }
+  .foot { margin-top:22px; font-size:13px; opacity:.45; line-height:1.6; }
+
+  /* ================= STORY ================= */
+  #story { position:fixed; inset:0; display:none; place-items:center; background:#050507; overflow:hidden; }
+  #story.on { display:grid; }
+  .phone { position:relative; width:min(100vw, calc(100dvh * 9 / 16)); height:min(100dvh, calc(100vw * 16 / 9));
+    border-radius:clamp(0px, (100vw - 500px) * 999, 28px); overflow:hidden; box-shadow:0 30px 120px rgba(0,0,0,.6);
+    container-type:size; user-select:none; -webkit-user-select:none; transition:color .45s; }
+  .bars { position:absolute; top:2.2cqh; left:3cqw; right:3cqw; display:flex; gap:1cqw; z-index:20; }
+  .bars i { flex:1; height:3px; border-radius:3px; background:color-mix(in srgb, currentColor 28%, transparent); overflow:hidden; }
+  .bars i b { display:block; height:100%; width:0; background:currentColor; }
+  .brand { position:absolute; top:4.2cqh; left:4cqw; right:3cqw; z-index:30; display:flex; justify-content:space-between;
+    align-items:center; font:600 2.2cqh 'Space Grotesk'; letter-spacing:.02em; opacity:.9; }
+  .brand .nm { display:flex; align-items:center; gap:1.5cqw; }
+  .brand .dot { width:2.2cqh; height:2.2cqh; border-radius:30%; }
+  .brand button { background:none; border:0; color:inherit; cursor:pointer; opacity:.85; padding:.6cqh 1.4cqh; font-size:2.2cqh; }
+  .nav { position:absolute; inset:0; display:flex; z-index:10; }
+  .nav div { flex:1; cursor:pointer; }
+  .nav div:first-child { flex:.45; }
+
+  .slide { position:absolute; inset:0; padding:11cqh 7cqw 7cqh; display:flex; flex-direction:column;
+    opacity:0; pointer-events:none; transition:opacity .45s; overflow:hidden; }
+  .slide.on { opacity:1; }
+  .slide > * { position:relative; z-index:2; }
+  .slide .blob { position:absolute; z-index:0; border-radius:50%; }
+  .slide.on .blob { animation:float 9s ease-in-out infinite alternate; }
+  @keyframes float { to { transform:translate(6cqw,-4cqh) rotate(25deg) scale(1.08); } }
+
+  .kicker { font:700 2.3cqh 'Space Grotesk'; text-transform:uppercase; letter-spacing:.14em; opacity:.85; }
+  .huge { white-space:nowrap; font-weight:900; font-size:15cqh; line-height:.88; letter-spacing:-.04em; }
+  .big { font-weight:900; font-size:6.4cqh; line-height:1; letter-spacing:-.03em; overflow-wrap:anywhere; }
+  .mid { font-weight:800; font-size:4cqh; line-height:1.08; letter-spacing:-.02em; overflow-wrap:anywhere; }
+  .txt { font-size:2.35cqh; line-height:1.4; font-weight:600; opacity:.92; }
+  .small { font-size:1.75cqh; opacity:.75; line-height:1.4; }
+  .grow { flex:1; }
+  .mt1 { margin-top:1.4cqh } .mt2 { margin-top:2.8cqh } .mt3 { margin-top:4.5cqh }
+
+  .slide [data-a] { opacity:0; transform:translateY(4cqh); }
+  .slide.on [data-a] { animation:up .7s cubic-bezier(.2,.9,.25,1.15) forwards; }
+  .slide.on [data-a="2"] { animation-delay:.35s } .slide.on [data-a="3"] { animation-delay:.7s }
+  .slide.on [data-a="4"] { animation-delay:1.05s } .slide.on [data-a="5"] { animation-delay:1.4s }
+  .slide.on [data-a="6"] { animation-delay:1.75s } .slide.on [data-a="7"] { animation-delay:2.1s }
+  @keyframes up { to { opacity:1; transform:none; } }
+  .slide.on .pop { animation:pop .8s cubic-bezier(.2,1.6,.4,1) .3s both; }
+  @keyframes pop { from { transform:scale(.2) rotate(-12deg); opacity:0 } }
+
+  .thumb { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:2cqh; display:block; background:rgba(0,0,0,.25);
+    box-shadow:0 2cqh 5cqh rgba(0,0,0,.35); }
+  .rank { list-style:none; display:flex; flex-direction:column; gap:1.6cqh; }
+  .rank li { display:grid; grid-template-columns:5cqh 9cqh 1fr; align-items:center; gap:3cqw; }
+  .rank .n { font-weight:900; font-size:3.6cqh; }
+  .rank img { width:9cqh; height:9cqh; object-fit:cover; border-radius:1.2cqh; background:rgba(0,0,0,.25); }
+  .rank .t { font-weight:800; font-size:2.35cqh; line-height:1.15; overflow:hidden; display:-webkit-box;
+    -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .rank .s { font-size:1.75cqh; opacity:.75; margin-top:.3cqh; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ava { display:inline-grid; place-items:center; border-radius:50%; color:#fff; font-weight:900; flex:none;
+    letter-spacing:-.02em; text-shadow:0 1px 3px rgba(0,0,0,.25); box-shadow:0 1.5cqh 4cqh rgba(0,0,0,.25); }
+  .rank li .ava { width:9cqh !important; height:9cqh !important; font-size:3.2cqh !important; box-shadow:none; }
+
+  .chart { display:flex; align-items:flex-end; gap:.8cqw; height:26cqh; }
+  .chart .c { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:.6cqh; }
+  .chart .c b { width:100%; border-radius:.8cqh .8cqh .3cqh .3cqh; background:currentColor; height:0;
+    transition:height 1s cubic-bezier(.2,.9,.2,1); }
+  .chart .c span { font:600 1.4cqh 'Space Grotesk'; opacity:.8; min-height:1.6cqh; }
+  .chart .c.peak b { background:var(--peak,#fff); }
+
+  .bal + .bal { margin-top:1.7cqh; }
+  .bal .bt { font-weight:800; font-size:2.2cqh; margin-bottom:.6cqh; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bb { position:relative; height:4.2cqh; border-radius:1.2cqh; background:rgba(255,255,255,.6); overflow:hidden; display:flex; align-items:center; }
+  .bb i { position:absolute; left:0; top:0; bottom:0; width:0; background:#2b0a1a; color:#fff; display:flex; align-items:center;
+    padding-left:1.4cqh; font:700 1.8cqh 'Space Grotesk'; font-style:normal; white-space:nowrap; transition:width 1.2s cubic-bezier(.2,.9,.2,1) .5s; }
+  .slide.on .bb i { width:var(--w); }
+  .bb .r { margin-left:auto; padding-right:1.4cqh; font:700 1.8cqh 'Space Grotesk'; }
+  .legend { display:flex; gap:3cqw; font:700 1.6cqh 'Space Grotesk'; opacity:.8; }
+  .legend i { display:inline-block; width:1.6cqh; height:1.6cqh; border-radius:.4cqh; margin-right:.8cqh; vertical-align:-.2cqh; }
+  .chips { display:flex; flex-wrap:wrap; gap:1.2cqh; }
+  .chips span { padding:1.1cqh 2.2cqh; border-radius:99px; font-weight:800; font-size:2.1cqh; background:rgba(0,0,0,.85); color:#fff; }
+  .chips span em { font-style:normal; opacity:.6; font-weight:600; margin-left:.8cqh; }
+  .emojis { display:grid; grid-template-columns:repeat(4,1fr); gap:1.4cqh; }
+  .emojis span { background:rgba(0,0,0,.08); border-radius:2cqh; padding:1.4cqh 0; text-align:center; font-size:5cqh; line-height:1.1; }
+  .emojis em { display:block; font:700 1.6cqh 'Space Grotesk'; font-style:normal; opacity:.7; }
+
+  .split { display:flex; height:9cqh; border-radius:2cqh; overflow:hidden; font-weight:900; font-size:2.4cqh; }
+  .split div { display:flex; align-items:center; padding:0 2.4cqh; white-space:nowrap; width:0; transition:width 1.2s cubic-bezier(.2,.9,.2,1) .4s; }
+  .stat2 { display:grid; grid-template-columns:1fr 1fr; gap:2cqh; }
+  .stat2 > div { background:rgba(0,0,0,.18); border-radius:2.2cqh; padding:2.4cqh; min-width:0; }
+  .stat2 .v { font-weight:900; font-size:4.6cqh; letter-spacing:-.03em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+  .summary .card { flex:1; border-radius:3cqh; padding:4cqh 5cqw; display:flex; flex-direction:column; }
+  .summary .cols { display:grid; grid-template-columns:1fr 1fr; gap:3cqh 5cqw; }
+  .summary h4 { font:700 1.7cqh 'Space Grotesk'; text-transform:uppercase; letter-spacing:.12em; margin-bottom:1cqh; opacity:.75; }
+  .summary ol { list-style:none; font-weight:800; font-size:2.05cqh; line-height:1.45; }
+  .summary ol li { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .summary ol li::before { content:counter(list-item) "  "; opacity:.5; }
+  .summary .kv .v { font-weight:900; font-size:4.6cqh; letter-spacing:-.03em; line-height:1; }
+  .btns { display:flex; gap:1.6cqh; justify-content:center; margin-top:2.6cqh; position:relative; z-index:30; pointer-events:auto; }
+  .btns * { pointer-events:auto; }
+  .btn { padding:1.7cqh 3.4cqh; border-radius:99px; background:#fff; color:#0b0b0f; font-weight:900; font-size:2.1cqh; border:0; cursor:pointer; }
+  .btn.ghost { background:rgba(255,255,255,.14); color:#fff; }
+</style>
+</head>
+<body>
+
+<main id="home">
+  <div class="logo"><i></i><i></i> Recap</div>
+  <h1>Sənin ilin,<br><span>öz Wrapped-in.</span></h1>
+  <p class="lead">WhatsApp yazışmalarını və ya YouTube tarixçəni bura at — Spotify Wrapped kimi hekayə şəklində ilin xülasəsini görəcəksən.</p>
+  <div class="privacy">🔒 Fayl heç yerə yüklənmir — hər şey bu brauzerin içində hesablanır.</div>
+
+  <label class="drop" id="drop">
+    <b>Faylını bura at</b>
+    <small>WhatsApp <code>ChatStorage.sqlite</code> · YouTube Takeout <code>.zip</code> / <code>watch-history.json</code></small>
+    <input type="file" id="file" multiple accept=".zip,.json,.sqlite,.db,application/zip,application/json,application/octet-stream,*/*">
+  </label>
+  <div class="opts">
+    <span>İl: <select id="year"></select></span>
+  </div>
+  <div id="status"></div>
+
+  <section class="how">
+    <details>
+      <summary><span class="ic" style="background:#25d366"><svg viewBox="0 0 32 32" width="28" height="28" aria-label="WhatsApp"><path d="M16 4.5a11.5 11.5 0 0 0-9.9 17.3L4.6 27.4l5.8-1.5A11.5 11.5 0 1 0 16 4.5z" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/><path transform="translate(9.4 9.3) scale(.55)" fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span> WhatsApp yazışmalarını necə yükləyim?</summary>
+      <ol>
+        <li>Mac-də WhatsApp tətbiqi telefonuna bağlı olmalıdır.</li>
+        <li>WhatsApp-dan tam çıx: <b>Cmd + Q</b> (son mesajlar fayla yazılsın).</li>
+        <li>Finder-də <b>Cmd + Shift + G</b> bas və yapışdır:<br><span class="cpw"><code class="cp">~/Library/Group Containers/group.net.whatsapp.WhatsApp.shared/</code><button type="button" class="cpb">Kopyala</button></span></li>
+        <li><code>ChatStorage.sqlite</code> faylını bu səhifəyə <b>sürüklə</b> (Finder-dən brauzerə sürükləmək faylı yerindən tərpətmir).</li>
+      </ol>
+      <p>Mac tətbiqində tarixçə tətbiqi telefona bağladığın tarixdən başlayır. Telefon iPhone və ya Android ola bilər — fərqi yoxdur.</p>
+    </details>
+    <details>
+      <summary><span class="ic" style="background:#ff0033">▶</span> YouTube tarixçəsini necə yükləyim?</summary>
+      <ol>
+        <li><a class="go" href="https://takeout.google.com/settings/takeout/custom/youtube" target="_blank" rel="noopener noreferrer">Google Takeout-u aç ↗</a><br>
+          Səhifə yalnız <b>“YouTube and YouTube Music”</b> seçilmiş halda açılacaq.</li>
+        <li><b>“Multiple formats”</b> düyməsində <b>history</b> üçün <b>JSON</b> seç (standart HTML-dir, onu dəyiş).</li>
+        <li><b>“All YouTube data included”</b> düyməsində yalnız <b>history</b>-ni saxla — fayl kiçik olar.</li>
+        <li><b>Next step → Create export</b>. Bir neçə dəqiqəyə email gələcək.</li>
+        <li>Endirdiyin <code>takeout-....zip</code> faylını açmadan birbaşa bura at.</li>
+      </ol>
+    </details>
+  </section>
+
+  <a class="madeby" href="https://www.linkedin.com/in/alifagha-salmanov/" target="_blank" rel="noopener noreferrer">
+    <span>Made by</span> <b>Alifagha Salmanov</b>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-label="LinkedIn"><rect width="24" height="24" rx="5" fill="#0a66c2"/>
+      <path fill="#fff" d="M7.1 9.5h2.6V18H7.1zM8.4 5.3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.3 9.5h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.8 0 3.3 1.8 3.3 4.2V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.6z"/></svg>
+  </a>
+  <p class="foot">Bu səhifə YouTube, Google, WhatsApp və ya Meta ilə əlaqəli deyil və onların rəsmi məhsulu deyil.
+    Fayllar serverə göndərilmir; video şəkilləri YouTube-un öz serverindən göstərilir. SQLite oxuyucusu: sql.js (MIT).</p>
+</main>
+
+<div id="story"><div class="phone" id="phone">
+  <div class="bars" id="bars"></div>
+  <div class="brand"><span class="nm"><span class="dot" id="dot"></span><span id="brandName">Recap</span></span>
+    <span><button id="pause" title="Fasilə (Space)">❚❚</button><button id="close" title="Bağla (Esc)">✕</button></span></div>
+  <div id="slides"></div>
+  <div class="nav"><div id="prev"></div><div id="next"></div></div>
+</div></div>
+
+<script>/*__SQLJS__*/</script>
+<script>
+const SQL_WASM_B64 = "/*__WASM__*/";
+
+/* ====================== köməkçilər ====================== */
+const $ = s => document.querySelector(s);
+const AZ_M = ['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'];
+const AZ_W = ['Bazar ertəsi','Çərşənbə axşamı','Çərşənbə','Cümə axşamı','Cümə','Şənbə','Bazar'];
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const dkey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const day = iso => { const [y,m,d] = iso.split('-').map(Number); return `${d} ${AZ_M[m-1]}`; };
+const hm = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const pct = (a,b) => b ? Math.round((a-b)/b*100) : 0;
+const counter = () => new Map();
+const inc = (m, k, n=1) => m.set(k, (m.get(k) || 0) + n);
+const topN = (m, n) => [...m.entries()].sort((a,b) => b[1]-a[1]).slice(0, n);
+const median = a => { if (!a.length) return null; const s = [...a].sort((x,y)=>x-y), h = s.length>>1; return s.length%2 ? s[h] : (s[h-1]+s[h])/2; };
+const comma = (x, d=1) => x.toFixed(d).replace('.', ',');
+const blobs = (...b) => b.map(([c,w,x,y,r=0]) =>
+  `<i class="blob" style="background:${c};width:${w}cqh;height:${w}cqh;left:${x}cqw;top:${y}cqh;border-radius:${r||'50%'}"></i>`).join('');
+const count = (n, cls='huge', a='2', style='') =>
+  `<div class="${cls}" data-a="${a}" style="${n >= 100000 && cls === 'huge' ? 'font-size:11.5cqh;' : ''}${style}" data-count="${n}">0</div>`;
+const th = (v, q='hqdefault') => `https://i.ytimg.com/vi/${encodeURIComponent(v)}/${q}.jpg`;
+const thumb = (v, cls='thumb pop', style='') =>
+  `<img class="${cls}" style="${style}" src="${th(v,'maxresdefault')}" onerror="this.onerror=null;this.src='${th(v)}'" alt="">`;
+const speed = m => m == null ? '—' : m < 1 ? `${Math.round(m*60)} saniyə` : `${Math.round(m)} dəqiqə`;
+const LETTER = /[^\p{L}\p{N} ]/gu;
+const initials = n => { const w = n.replace(LETTER, ' ').trim().split(/\s+/).filter(Boolean);
+  return w.length ? w.slice(0,2).map(x => [...x][0]).join('').toUpperCase() : '💬'; };
+const hue = n => [...n].reduce((h,c) => (h*31 + c.codePointAt(0)) % 360, 7);
+const ava = (n, size=9) => `<span class="ava" style="width:${size}cqh;height:${size}cqh;font-size:${size*.38}cqh;
+  background:linear-gradient(135deg,hsl(${hue(n)} 75% 58%),hsl(${(hue(n)+50)%360} 80% 42%))">${esc(initials(n))}</span>`;
+function daysOfYear(year) {
+  const now = new Date(), end = year === now.getFullYear() ? now : new Date(year, 11, 31);
+  return Math.round((new Date(end.getFullYear(), end.getMonth(), end.getDate()) - new Date(year,0,1)) / 864e5) + 1;
+}
+function longestStreak(keys) {
+  const days = [...keys].sort().map(k => { const [y,m,d] = k.split('-').map(Number); return Date.UTC(y,m-1,d)/864e5; });
+  let best = 1, cur = 1, end = days[0];
+  for (let i = 1; i < days.length; i++) { cur = days[i]-days[i-1] === 1 ? cur+1 : 1; if (cur > best) { best = cur; end = days[i]; } }
+  const iso = x => new Date(x*864e5).toISOString().slice(0,10);
+  return { streak: best, from: iso(end - best + 1), to: iso(end) };
+}
+function setStatus(html, err=false) { const s = $('#status'); s.innerHTML = html; s.className = err ? 'err' : ''; }
+
+/* ====================== ZIP oxuyucu (kitabxanasız) ====================== */
+async function zipEntries(file) {
+  const tailLen = Math.min(file.size, 65557);
+  const tail = new DataView(await file.slice(file.size - tailLen).arrayBuffer());
+  let eocd = -1;
+  for (let i = tailLen - 22; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('ZIP faylı oxunmadı');
+  let n = tail.getUint16(eocd + 10, true), cdSize = tail.getUint32(eocd + 12, true), cdOff = tail.getUint32(eocd + 16, true);
+  if (cdOff === 0xffffffff) { // ZIP64
+    const loc = eocd - 20; const z64 = Number(tail.getBigUint64(loc + 8, true));
+    const rec = new DataView(await file.slice(z64, z64 + 56).arrayBuffer());
+    n = Number(rec.getBigUint64(32, true)); cdSize = Number(rec.getBigUint64(40, true)); cdOff = Number(rec.getBigUint64(48, true));
+  }
+  const cd = new DataView(await file.slice(cdOff, cdOff + cdSize).arrayBuffer());
+  const dec = new TextDecoder(), out = [];
+  for (let p = 0, i = 0; i < n && p < cd.byteLength; i++) {
+    const method = cd.getUint16(p + 10, true);
+    let csize = cd.getUint32(p + 20, true), size = cd.getUint32(p + 24, true);
+    const nl = cd.getUint16(p + 28, true), el = cd.getUint16(p + 30, true), cl = cd.getUint16(p + 32, true);
+    let off = cd.getUint32(p + 42, true);
+    const name = dec.decode(new Uint8Array(cd.buffer, cd.byteOffset + p + 46, nl));
+    // ZIP64 əlavə sahəsi
+    for (let e = p + 46 + nl; e < p + 46 + nl + el; ) {
+      const id = cd.getUint16(e, true), len = cd.getUint16(e + 2, true); let q = e + 4;
+      if (id === 1) {
+        if (size === 0xffffffff) { size = Number(cd.getBigUint64(q, true)); q += 8; }
+        if (csize === 0xffffffff) { csize = Number(cd.getBigUint64(q, true)); q += 8; }
+        if (off === 0xffffffff) { off = Number(cd.getBigUint64(q, true)); }
+      }
+      e += 4 + len;
+    }
+    out.push({ name, size, read: async () => {
+      const lh = new DataView(await file.slice(off, off + 30).arrayBuffer());
+      const start = off + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+      const raw = file.slice(start, start + csize);
+      if (method === 0) return new Uint8Array(await raw.arrayBuffer());
+      if (method !== 8) throw new Error('Dəstəklənməyən ZIP sıxılması');
+      return new Uint8Array(await new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    }});
+    p += 46 + nl + el + cl;
+  }
+  return out;
+}
+
+/* ====================== fayl qəbulu ====================== */
+const isSqlite = u8 => new TextDecoder().decode(u8.slice(0, 15)) === 'SQLite format 3';
+const isWatch = a => Array.isArray(a) && a.some(x => /[?&]v=/.test(x?.titleUrl || ''));
+
+async function handleFiles(files) {
+  const year = +$('#year').value;
+  try {
+    let watch = null, search = null, db = null;
+    for (const f of files) {
+      const head = new Uint8Array(await f.slice(0, 16).arrayBuffer());
+      if (head[0] === 0x50 && head[1] === 0x4b) {
+        setStatus('<span class="spin"></span>ZIP açılır…');
+        const ents = (await zipEntries(f)).filter(e => /\.json$/i.test(e.name) && /youtube/i.test(e.name));
+        // ən böyük JSON-lardan başlayıb baxış və axtarış tarixçəsini tap
+        for (const e of ents.sort((a,b) => b.size - a.size)) {
+          if (watch && search) break;
+          let arr; try { arr = JSON.parse(new TextDecoder().decode(await e.read())); } catch { continue; }
+          if (!watch && isWatch(arr)) watch = arr;
+          else if (!search && Array.isArray(arr) && arr.some(x => /search_query=/.test(x?.titleUrl || ''))) search = arr;
+        }
+        if (!watch) throw new Error('ZIP-in içində YouTube baxış tarixçəsi (JSON) tapılmadı. Takeout-da history formatını JSON seçdiyinə əmin ol.');
+      } else if (isSqlite(head)) {
+        db = f;
+      } else {
+        setStatus('<span class="spin"></span>Fayl oxunur…');
+        let arr; try { arr = JSON.parse(await f.text()); } catch { throw new Error(`"${f.name}" tanınmadı. YouTube Takeout zip/json və ya WhatsApp ChatStorage.sqlite at.`); }
+        if (isWatch(arr)) watch = arr;
+        else if (Array.isArray(arr) && arr.some(x => /search_query=/.test(x?.titleUrl || ''))) search = arr;
+        else throw new Error('Bu JSON YouTube baxış tarixçəsinə oxşamır.');
+      }
+    }
+    if (db) {
+      setStatus('<span class="spin"></span>WhatsApp yazışmaları hesablanır… (böyük fayllarda 10–20 saniyə)');
+      await new Promise(r => setTimeout(r, 30));
+      const D = await waStats(new Uint8Array(await db.arrayBuffer()), year);
+      setStatus(''); play(waSlides(D), { name: 'Chat Recap ' + year, dot: '#25d366' });
+    } else if (watch) {
+      setStatus('<span class="spin"></span>YouTube tarixçəsi hesablanır…');
+      await new Promise(r => setTimeout(r, 30));
+      const D = ytStats(watch, search || [], year);
+      setStatus(''); play(ytSlides(D), { name: 'YouTube Recap ' + year, dot: '#ff0033' });
+    }
+  } catch (e) {
+    console.error(e);
+    setStatus('⚠️ ' + esc(e.message || e), true);
+  }
+}
+
+/* ====================== YOUTUBE ====================== */
+function ytStats(raw, searchRaw, YEAR) {
+  // başlıqdakı dilə bağlı söz ("Watched …") — ən çox təkrarlanan ilk/son sözü at
+  const firstW = counter(), lastW = counter();
+  const items = raw.filter(x => /[?&]v=[\w-]{11}/.test(x.titleUrl || '') && x.time);
+  items.slice(0, 2000).forEach(x => { const w = (x.title||'').split(' '); inc(firstW, w[0]); inc(lastW, w[w.length-1]); });
+  const [fw, fc] = topN(firstW, 1)[0] || [], [lw, lc] = topN(lastW, 1)[0] || [];
+  const sample = Math.min(items.length, 2000);
+  const strip = t => { let w = t.split(' ');
+    if (fc > sample * .9 && w[0] === fw) w = w.slice(1);
+    else if (lc > sample * .9 && w[w.length-1] === lw) w = w.slice(0, -1);
+    return w.join(' ').trim(); };
+
+  const all = items.map(x => ({
+    t: new Date(x.time), music: x.header === 'YouTube Music',
+    title: strip(x.title || ''), vid: x.titleUrl.match(/[?&]v=([\w-]{11})/)[1],
+    ch: (x.subtitles?.[0]?.name || '').trim(),
+  })).sort((a,b) => a.t - b.t);
+  const artist = n => n.replace(/\s*-\s*Topic$/, '');
+  const yr = all.filter(r => r.t.getFullYear() === YEAR);
+  if (!yr.length) throw new Error(`${YEAR}-ci il üçün baxış tapılmadı.`);
+  const prev = all.filter(r => r.t.getFullYear() === YEAR - 1).length;
+  const before = new Set(all.filter(r => r.t.getFullYear() < YEAR && r.ch).map(r => r.ch));
+  const yt = yr.filter(r => !r.music), mu = yr.filter(r => r.music);
+
+  const group = (rows, key) => { const g = new Map(); rows.forEach(r => { const k = key(r); if (k) (g.get(k) || g.set(k, []).get(k)).push(r); }); return g; };
+  const topGroups = (g, n=5) => [...g.entries()].sort((a,b) => b[1].length - a[1].length).slice(0, n).map(([name, rs]) => {
+    const vc = counter(); rs.forEach(r => inc(vc, r.vid)); return { name, count: rs.length, vid: topN(vc, 1)[0][0] }; });
+  const byVid = group(yr, r => r.vid);
+  const vidInfo = (vid, c) => { const r = byVid.get(vid).at(-1); return { vid, title: r.title, ch: artist(r.ch), count: c }; };
+  const topVids = rows => { const c = counter(); rows.forEach(r => inc(c, r.vid)); return topN(c, 5).map(([v, n]) => vidInfo(v, n)); };
+
+  // təxmini vaxt: ardıcıl baxışlar arasındakı fasilə (video ≤20 dəq, mahnı ≤7 dəq)
+  let minutes = 0;
+  yr.forEach((a, i) => { const [cap, def] = a.music ? [7, 3] : [20, 6]; const b = yr[i+1];
+    const gap = b ? (b.t - a.t) / 6e4 : def; minutes += gap <= cap ? gap : def; });
+
+  const months = Array(12).fill(0), hours = Array(24).fill(0), wdays = Array(7).fill(0), perDay = counter();
+  yr.forEach(r => { months[r.t.getMonth()]++; hours[r.t.getHours()]++; wdays[(r.t.getDay()+6)%7]++; inc(perDay, dkey(r.t)); });
+  const [busiestDay, busiestN] = topN(perDay, 1)[0];
+  const st = longestStreak(perDay.keys());
+  const late = yr.filter(r => r.t.getHours() >= 2 && r.t.getHours() < 5);
+  const latest = late.sort((a,b) => (b.t.getHours()*60+b.t.getMinutes()) - (a.t.getHours()*60+a.t.getMinutes()))[0];
+
+  const sq = counter(); let searches = 0, prevSearches = 0;
+  searchRaw.forEach(s => { const m = (s.titleUrl || '').match(/search_query=([^&]+)/); if (!m || !s.time) return;
+    const y = new Date(s.time).getFullYear();
+    if (y === YEAR) { searches++; try { inc(sq, decodeURIComponent(m[1].replace(/\+/g, ' ')).toLowerCase().trim()); } catch {} }
+    else if (y === YEAR - 1) prevSearches++; });
+
+  const chans = new Set(yr.filter(r => r.ch).map(r => r.ch));
+  return {
+    year: YEAR, total: yr.length, prevTotal: prev, minutes: Math.round(minutes), ytCount: yt.length, musicCount: mu.length,
+    uniqueVideos: byVid.size, uniqueChannels: chans.size, newChannels: [...chans].filter(c => !before.has(c)).length,
+    topChannels: topGroups(group(yt, r => r.ch)), topArtists: topGroups(group(mu, r => r.ch && artist(r.ch))),
+    topSongs: topVids(mu), topVideos: topVids(yt), months, hours, wdays, daysInYear: daysOfYear(YEAR),
+    activeDays: perDay.size, busiestDay, busiestN, ...st, night: hours.slice(0,5).reduce((a,b) => a+b, 0),
+    latest: latest && { title: latest.title, ch: artist(latest.ch), vid: latest.vid, time: hm(latest.t), date: dkey(latest.t) },
+    searches, prevSearches, topSearches: topN(sq, 8).map(([q, c]) => ({ q, c })),
+    first: { ...vidInfo(yr[0].vid, 1), date: `${pad(yr[0].t.getDate())}.${pad(yr[0].t.getMonth()+1)} ${hm(yr[0].t)}` },
+    last: { ...vidInfo(yr.at(-1).vid, 1), date: `${pad(yr.at(-1).t.getDate())}.${pad(yr.at(-1).t.getMonth()+1)} ${hm(yr.at(-1).t)}` },
+  };
+}
+
+function ytSlides(D) {
+  const hours = Math.round(D.minutes / 60);
+  const peakM = D.months.indexOf(Math.max(...D.months)), peakH = D.hours.indexOf(Math.max(...D.hours)), peakW = D.wdays.indexOf(Math.max(...D.wdays));
+  const musicShare = Math.round(D.musicCount / D.total * 100);
+  const [pName, pEmoji, pLine] =
+    D.night / D.total > .12 ? ['Gecə Bayquşu', '🦉', 'Hamı yatanda sənin üçün YouTube təzə başlayırdı.'] :
+    peakH < 11 ? ['Səhər Quşu', '🐦', 'Günün ilk qəhvəsi ilə ilk videosu eyni vaxtda gəlirdi.'] :
+    musicShare > 50 ? ['Musiqi Kolleksiyaçısı', '🎧', 'Sənin YouTube-un əslində bir radiostansiya idi.'] :
+    ['Axşam Maratonçusu', '🍿', 'İş bitir, playlist başlayır.'];
+  const rankList = (items, sub) => `<ol class="rank">${items.map((x,i) => `
+    <li data-a="${i+2}"><span class="n">${i+1}</span><img src="${th(x.vid,'mqdefault')}" loading="lazy" alt="">
+    <div><div class="t">${esc(x.name ?? x.title)}</div><div class="s">${sub(x)}</div></div></li>`).join('')}</ol>`;
+  const C = D.topChannels, A = D.topArtists, V = D.topVideos;
+  const S = [
+    { bg:'#ff0033', fg:'#fff', html:`${blobs(['#ffc928',38,55,60],['#0b0b0f',22,-10,8,'30%'])}
+      <div class="grow"></div><div class="kicker" data-a>Sənin ilin, sənin ekranın</div>
+      <div class="huge mt1" data-a="2" style="font-size:19cqh">${D.year}</div><div class="big" data-a="3">YouTube Recap</div>
+      <div class="txt mt2" data-a="4">${fmt(D.total)} baxışı bir yerə topladıq. Hazırsan?</div>
+      <div class="grow"></div><div class="small" data-a="5">Toxun → irəli · Toxun ← geri · Space → fasilə</div>`},
+    { bg:'#0b0b0f', fg:'#fff', html:`${blobs(['#ff0033',30,60,-6],['#3a2bff',24,-10,70])}
+      <div class="kicker" data-a>Bu il sən</div><div class="grow"></div>
+      ${count(D.total,'huge','2','color:#ff3355')}<div class="big" data-a="3">video izlədin</div>
+      <div class="txt mt2" data-a="4">Gündə orta hesabla <b>${Math.round(D.total/D.daysInYear)}</b> video.
+        ${D.prevTotal ? `${D.year-1}-ci illə müqayisədə <b>${Math.abs(pct(D.total,D.prevTotal))}% ${D.total>=D.prevTotal?'çox':'az'}</b>.` : ''}</div>
+      <div class="grow"></div>`},
+    { bg:'#ffc928', fg:'#0b0b0f', html:`${blobs(['#ff5a1f',34,58,64,'38%'])}
+      <div class="kicker" data-a>Ekran qarşısında</div><div class="grow"></div>
+      ${count(hours)}<div class="big" data-a="3">saat</div>
+      <div class="txt mt2" data-a="4">Təxminən <b>${Math.round(hours/24)} tam gün</b>. ${fmt(D.uniqueVideos)} fərqli video açdın.</div>
+      <div class="small mt2" data-a="5">* Takeout müddət vermir — vaxt baxışlar arasındakı fasilələrdən təxmin edilib.</div><div class="grow"></div>`},
+    D.musicCount && { bg:'#1b1464', fg:'#fff', html:`${blobs(['#ff0033',26,62,8],['#00d1a0',20,-8,78])}
+      <div class="kicker" data-a>YouTube, yoxsa Music?</div><div class="grow"></div>
+      <div class="huge" data-a="2">${musicShare}%</div><div class="mid mt1" data-a="3">baxışın YouTube Music-də idi</div>
+      <div class="split mt3" data-a="4"><div style="background:#ff0033" data-w="${100-musicShare}">▶ ${fmt(D.ytCount)}</div>
+        <div style="background:#00d1a0;color:#0b0b0f" data-w="${musicShare}">♪ ${fmt(D.musicCount)}</div></div>
+      <div class="txt mt2" data-a="5">${musicShare>40?'Qulaqlıqlar demək olar ki, heç çıxmadı.':'Əsasən izlədin, arada da dinlədin.'}</div><div class="grow"></div>`},
+    C.length && { bg:'#ff5a1f', fg:'#0b0b0f', html:`${blobs(['#ffc928',30,64,70],['#ff0033',18,-6,4,'30%'])}
+      <div class="kicker" data-a>№1 kanalın</div><div class="grow"></div>${thumb(C[0].vid)}
+      <div class="big mt3" data-a="3">${esc(C[0].name)}</div>
+      <div class="txt mt1" data-a="4"><b>${fmt(C[0].count)}</b> video. Bu kanal sənin ilinin baş qəhrəmanı oldu.</div><div class="grow"></div>`},
+    C.length > 1 && { bg:'#0b0b0f', fg:'#fff', html:`${blobs(['#ff0033',22,70,80])}
+      <div class="kicker" data-a>Top kanalların</div><div class="mt3">${rankList(C, x => fmt(x.count)+' video')}</div><div class="grow"></div>`},
+    A.length && { bg:'#00d1a0', fg:'#0b0b0f', html:`${blobs(['#1b1464',28,60,-4],['#ffc928',22,-10,76,'34%'])}
+      <div class="kicker" data-a>№1 sənətçin</div><div class="grow"></div>${thumb(A[0].vid)}
+      <div class="big mt3" data-a="3">${esc(A[0].name)}</div>
+      <div class="txt mt1" data-a="4"><b>${fmt(A[0].count)}</b> dəfə dinlədin.${A.length > 2 ? ` Növbədə: ${A.slice(1,3).map(a=>esc(a.name)).join(' və ')}.` : ''}</div><div class="grow"></div>`},
+    A.length > 1 && { bg:'#1b1464', fg:'#fff', html:`${blobs(['#00d1a0',20,72,4])}
+      <div class="kicker" data-a>Top sənətçilərin</div><div class="mt3">${rankList(A, x => fmt(x.count)+' dinləmə')}</div><div class="grow"></div>`},
+    D.topSongs.length && { bg:'#ff3d8b', fg:'#0b0b0f', html:`${blobs(['#ffc928',26,66,74,'40%'])}
+      <div class="kicker" data-a>İlin mahnıları</div><div class="mt3">${rankList(D.topSongs, x => esc(x.ch)+' · '+x.count+'×')}</div><div class="grow"></div>`},
+    V.length && V[0].count > 1 && { bg:'#0b0b0f', fg:'#fff', html:`${blobs(['#ff0033',30,58,62],['#ffc928',14,4,12])}
+      <div class="kicker" data-a>Təkrar-təkrar</div><div class="grow"></div>${thumb(V[0].vid)}
+      <div class="mid mt3" data-a="3">${esc(V[0].title)}</div>
+      <div class="txt mt1" data-a="4">${esc(V[0].ch)} — bu videonu <b style="color:#ff3355">${V[0].count} dəfə</b> açdın.</div>
+      <div class="small mt2" data-a="5">Sonra: ${V.slice(1,3).map(v=>esc(v.title)+' ('+v.count+'×)').join(' · ')}</div><div class="grow"></div>`},
+    { bg:'#ffc928', fg:'#0b0b0f', html:`<div class="kicker" data-a>İlin ritmi</div>
+      <div class="big mt2" data-a="2">${AZ_M[peakM]}</div><div class="txt mt1" data-a="3">ən qızğın ayın idi — <b>${fmt(D.months[peakM])}</b> video.</div>
+      <div class="grow"></div><div class="chart" data-a="4" style="color:#0b0b0f;--peak:#ff0033" data-bars="months"></div><div class="grow"></div>`},
+    { bg:'#140b2e', fg:'#fff', html:`${blobs(['#3a2bff',36,50,-10],['#ff3d8b',12,8,30])}
+      <div class="kicker" data-a>Sənin YouTube şəxsiyyətin</div><div class="huge mt2" data-a="2" style="font-size:11cqh">${pEmoji}</div>
+      <div class="big mt1" data-a="3">${pName}</div>
+      <div class="txt mt1" data-a="4">${pLine} Ən aktiv saatın <b>${pad(peakH)}:00</b>, gecə 00–05 arası isə <b>${fmt(D.night)}</b> video.</div>
+      <div class="grow"></div><div class="chart" data-a="5" style="color:#6c5cff;--peak:#ff3d8b;height:18cqh" data-bars="hours"></div><div class="grow"></div>`},
+    D.latest && { bg:'#3a2bff', fg:'#fff', html:`${blobs(['#00d1a0',24,64,70,'36%'])}
+      <div class="kicker" data-a>Ən gecə anın</div><div class="grow"></div>
+      <div class="huge" data-a="2">${D.latest.time}</div>
+      <div class="txt mt1" data-a="3">${day(D.latest.date)}, saat ${D.latest.time}-da hələ də oyaq idin və bunu izləyirdin:</div>
+      ${thumb(D.latest.vid, 'thumb mt2', '')}<div class="mid mt2" data-a="5" style="font-size:3cqh">${esc(D.latest.title)}</div>
+      <div class="small mt1" data-a="6">${esc(D.latest.ch)}</div><div class="grow"></div>`},
+    { bg:'#ff0033', fg:'#fff', html:`${blobs(['#0b0b0f',20,66,6,'28%'],['#ffc928',26,-8,74])}
+      <div class="kicker" data-a>Fasiləsiz</div><div class="grow"></div>
+      ${count(D.streak)}<div class="big" data-a="3">gün ardıcıl</div>
+      <div class="txt mt2" data-a="4">${day(D.from)} – ${day(D.to)}.
+        ${D.streak >= D.daysInYear - 1 ? 'İlin <b>hər günü</b> YouTube açdın.' : `Ümumilikdə ${D.activeDays} gün aktiv idin.`}</div>
+      <div class="stat2 mt3" data-a="5"><div><div class="small">Ən dolu gün</div><div class="v">${day(D.busiestDay)}</div></div>
+        <div><div class="small">O gün</div><div class="v">${D.busiestN} video</div></div></div>
+      <div class="small mt2" data-a="6">Ən çox ${AZ_W[peakW]} günləri izlədin.</div><div class="grow"></div>`},
+    { bg:'#00d1a0', fg:'#0b0b0f', html:`${blobs(['#3a2bff',22,66,4])}
+      <div class="kicker" data-a>Kəşfiyyatçı</div><div class="grow"></div>
+      ${count(D.uniqueChannels)}<div class="big" data-a="3">fərqli kanal</div>
+      <div class="txt mt2" data-a="4">${D.newChannels ? `Onlardan <b>${fmt(D.newChannels)}</b>-i sənin üçün tamamilə yeni idi.` : ''}</div><div class="grow"></div>`},
+    D.searches && { bg:'#ffc928', fg:'#0b0b0f', html:`${blobs(['#ff3d8b',26,62,72])}
+      <div class="kicker" data-a>Axtarış qutun</div>${count(D.searches,'big mt2')}
+      <div class="txt mt1" data-a="3">dəfə nəsə axtardın. Ən çox bunları yazdın:</div>
+      <div class="chips mt3" data-a="4">${D.topSearches.map(s=>`<span>${esc(s.q)}<em>${s.c}</em></span>`).join('')}</div><div class="grow"></div>`},
+    { bg:'#0b0b0f', fg:'#fff', html:`${blobs(['#ff0033',18,70,10],['#00d1a0',18,-6,80])}
+      <div class="kicker" data-a>Başlanğıc və son</div>
+      <div class="mt3" data-a="2"><div class="small">İlin ilk videosu · ${D.first.date}</div>
+        <img class="thumb mt1" src="${th(D.first.vid)}" style="height:18cqh;width:auto" alt="">
+        <div class="txt mt1"><b>${esc(D.first.title)}</b></div><div class="small">${esc(D.first.ch)}</div></div>
+      <div class="mt3" data-a="3"><div class="small">Ən son baxdığın · ${D.last.date}</div>
+        <img class="thumb mt1" src="${th(D.last.vid)}" style="height:18cqh;width:auto" alt="">
+        <div class="txt mt1"><b>${esc(D.last.title)}</b></div><div class="small">${esc(D.last.ch)}</div></div><div class="grow"></div>`},
+    { bg:'#0b0b0f', fg:'#fff', cls:'summary', html:`
+      <div class="card" data-a style="background:linear-gradient(150deg,#ff0033,#ff5a1f 55%,#ffc928);color:#0b0b0f">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:2cqw">
+          <div class="big" style="font-size:5cqh">Recap ${D.year}</div><div style="font:700 2cqh 'Space Grotesk';text-align:right">${pEmoji} ${pName}</div></div>
+        <div class="cols mt3">
+          <div><h4>Top kanallar</h4><ol>${C.map(x=>`<li>${esc(x.name)}</li>`).join('')}</ol></div>
+          <div><h4>Top sənətçilər</h4><ol>${A.map(x=>`<li>${esc(x.name)}</li>`).join('') || '<li>—</li>'}</ol></div>
+          <div class="kv"><h4>Video</h4><div class="v">${fmt(D.total)}</div></div>
+          <div class="kv"><h4>Saat (təxm.)</h4><div class="v">${fmt(hours)}</div></div>
+          <div class="kv"><h4>Ardıcıl gün</h4><div class="v">${D.streak}</div></div>
+          <div class="kv"><h4>İlin mahnısı</h4><div style="font-weight:900;font-size:2.4cqh;line-height:1.15">${esc(D.topSongs[0]?.title ?? '—')}</div></div>
+        </div><div class="grow"></div><div style="font:700 1.8cqh 'Space Grotesk';opacity:.7">youtube recap · ${D.year}</div>
+      </div>
+      <div class="btns"><button class="btn" data-act="share">⬇ Story kimi yüklə</button><button class="btn ghost" data-act="again" title="Yenidən">↺</button><button class="btn ghost" data-act="close" title="Başqa fayl">✕</button></div>`},
+  ];
+  const card = { year: D.year, brand: 'YouTube Recap', emoji: pEmoji, title: `Recap ${D.year}`, persona: `${pEmoji} ${pName}`,
+    bg: '#0b0b0f', fg: '#0b0b0f', grad: ['#ff0033', '#ff5a1f', '#ffc928'], thumb: C[0]?.vid,
+    lists: [['Top kanallar', C.map(x => x.name)], ['Top sənətçilər', A.map(x => x.name)]],
+    kvs: [['Video', fmt(D.total)], ['Saat (təxm.)', fmt(hours)], ['Ardıcıl gün', String(D.streak)], ['İlin mahnısı', D.topSongs[0]?.title ?? '—']] };
+  return { slides: S.filter(Boolean), data: D, card };
+}
+
+/* ====================== WHATSAPP ====================== */
+let SQLPromise = null;
+function sqlEngine() {
+  if (!SQLPromise) {
+    const bin = Uint8Array.from(atob(SQL_WASM_B64), c => c.charCodeAt(0));
+    SQLPromise = initSqlJs({ wasmBinary: bin });
+  }
+  return SQLPromise;
+}
+const APPLE = 978307200;
+const T = { TEXT:0, IMAGE:1, VIDEO:2, VOICE:3, CONTACT:4, LOCATION:5, LINK:7, DOC:8, GIF:11, DELETED:14, STICKER:15 };
+const COUNTED = new Set(Object.values(T));
+
+const utf8 = new TextDecoder();
+function protoName(s) { // ZFIRSTNAME "+<base64 protobuf>" formatında ola bilər
+  if (!s) return ''; if (s[0] !== '+') return s;
+  try { const b = Uint8Array.from(atob(s.slice(1)), c => c.charCodeAt(0));
+    if (b[0] === 0x0a && b[1] < 0x80) return utf8.decode(b.subarray(2, 2 + b[1])).trim(); } catch {}
+  return '';
+}
+const EMOJI = /\p{Extended_Pictographic}️?\p{Emoji_Modifier}?(?:‍\p{Extended_Pictographic}️?\p{Emoji_Modifier}?)*|[\u{1F1E6}-\u{1F1FF}]{2}/gu;
+
+async function waStats(u8, YEAR) {
+  const SQL = await sqlEngine();
+  const db = new SQL.Database(u8);
+  const q = (sql, params=[]) => { const st = db.prepare(sql); st.bind(params); const out = []; while (st.step()) out.push(st.get()); st.free(); return out; };
+  const has = t => q("SELECT 1 FROM sqlite_master WHERE name=?", [t]).length > 0;
+  if (!has('ZWAMESSAGE') || !has('ZWACHATSESSION')) { db.close(); throw new Error('Bu SQLite faylı WhatsApp ChatStorage-a oxşamır.'); }
+
+  const book = new Map(q("SELECT ZCONTACTJID, ZPARTNERNAME FROM ZWACHATSESSION WHERE ZSESSIONTYPE=0 AND ZPARTNERNAME<>''"));
+  const push = has('ZWAPROFILEPUSHNAME') ? new Map(q("SELECT ZJID, ZPUSHNAME FROM ZWAPROFILEPUSHNAME WHERE ZPUSHNAME<>''")) : new Map();
+  const who = (jid, first) => {
+    if (!jid) return 'Naməlum';
+    let n = book.get(jid) || push.get(jid) || protoName(first) || '+' + jid.split('@')[0].slice(-4);
+    return /^‎?You$/.test(n) ? 'Sən' : n;
+  };
+  const from = new Date(YEAR, 0, 1) / 1000 - APPLE, to = new Date(YEAR + 1, 0, 1) / 1000 - APPLE;
+  const rows = q(`SELECT m.ZMESSAGEDATE, m.ZISFROMME, m.ZMESSAGETYPE, m.ZTEXT, s.Z_PK, s.ZSESSIONTYPE,
+      COALESCE(NULLIF(s.ZPARTNERNAME,''),'?'), gm.ZMEMBERJID, gm.ZFIRSTNAME, mi.ZMOVIEDURATION
+    FROM ZWAMESSAGE m JOIN ZWACHATSESSION s ON s.Z_PK = m.ZCHATSESSION
+    LEFT JOIN ZWAGROUPMEMBER gm ON gm.Z_PK = m.ZGROUPMEMBER
+    LEFT JOIN ZWAMEDIAITEM mi ON mi.Z_PK = m.ZMEDIAITEM
+    WHERE s.ZSESSIONTYPE IN (0,1) AND m.ZMESSAGEDATE >= ? AND m.ZMESSAGEDATE < ? ORDER BY m.ZMESSAGEDATE`, [from, to]);
+  db.close();
+
+  const msgs = [];
+  for (const [date, me, type, text, chat, stype, cname, jid, first, dur] of rows) {
+    if (!COUNTED.has(type)) continue;
+    msgs.push({ t: new Date((date + APPLE) * 1000), me: !!me, type, text: text || '', chat, group: stype === 1, cname,
+      sender: stype === 1 && !me ? who(jid, first) : (me ? 'Sən' : cname), dur: dur || 0 });
+  }
+  if (!msgs.length) throw new Error(`${YEAR}-ci il üçün mesaj tapılmadı. Yuxarıdan başqa il seç — Mac tətbiqi yalnız telefona bağlandığı tarixdən sonrakı mesajları saxlayır.`);
+  const mine = msgs.filter(m => m.me);
+
+  const byChat = new Map(); msgs.forEach(m => (byChat.get(m.chat) || byChat.set(m.chat, []).get(m.chat)).push(m));
+  const people = [], groups = [];
+  for (const ms of byChat.values()) {
+    if (!ms[0].group) {
+      let starts = 0, startsMe = 0; const myRt = [], theirRt = [];
+      ms.forEach((b, i) => { const a = ms[i-1];
+        if (!a || b.t - a.t > 6 * 3600e3) { starts++; if (b.me) startsMe++; }
+        if (a && a.me !== b.me && b.t - a.t < 12 * 3600e3) (b.me ? myRt : theirRt).push((b.t - a.t) / 6e4); });
+      people.push({ name: ms[0].cname, count: ms.length, mine: ms.filter(m => m.me).length,
+        startedByMe: starts ? Math.round(100 * startsMe / starts) : 0, starts, myReply: median(myRt), theirReply: median(theirRt),
+        voice: ms.filter(m => m.type === T.VOICE).length });
+    } else {
+      const sc = counter(); ms.forEach(m => inc(sc, m.me ? 'Sən' : m.sender));
+      const rank = topN(sc, 1e4).map(x => x[0]);
+      const star = topN(sc, 1e4).find(([n]) => n !== 'Sən');
+      groups.push({ chat: ms[0].chat, name: ms[0].cname, count: ms.length, mine: sc.get('Sən') || 0,
+        myRank: rank.includes('Sən') ? rank.indexOf('Sən') + 1 : null, members: sc.size, star: star && { name: star[0], count: star[1] } });
+    }
+  }
+  people.sort((a,b) => b.count - a.count); groups.sort((a,b) => b.count - a.count);
+
+  // ---- gecə sirdaşı, səhər salamı, ən uzun söhbət (yalnız fərdi yazışmalar) ----
+  const night = counter(), nightDays = new Map(), morning = counter(), morningTimes = new Map(), firstToday = new Map();
+  let longest = null;
+  for (const ms of byChat.values()) {
+    if (ms[0].group) continue;
+    const name = ms[0].cname;
+    ms.forEach(m => { if (m.t.getHours() < 5) { inc(night, name);   // 00:00–04:59, əvvəlki axşamın gecəsi sayılır
+      (nightDays.get(name) || nightDays.set(name, new Set()).get(name)).add(dkey(new Date(m.t - 5 * 3600e3))); } });
+    // söhbət = aralarında 30 dəqiqədən uzun fasilə olmayan mesajlar; hər iki tərəf yazmalıdır
+    for (let i = 1, s0 = 0, mineN = +ms[0].me; i <= ms.length; i++) {
+      if (i === ms.length || ms[i].t - ms[i-1].t > 30 * 6e4) {
+        const a = ms[s0], b = ms[i-1], n = i - s0, dur = b.t - a.t;
+        if (mineN && mineN < n && (!longest || dur > longest.dur)) longest = { name, dur, n, start: a.t, end: b.t };
+        s0 = i; mineN = 0;
+      }
+      if (i < ms.length) mineN += ms[i].me;
+    }
+  }
+  // hər gün 05:00–11:59 arası fərdi yazışmada göndərdiyin ilk mesaj
+  mine.forEach(m => { const h = m.t.getHours(); if (m.group || h < 5 || h >= 12) return; const k = dkey(m.t); if (!firstToday.has(k)) firstToday.set(k, m); });
+  firstToday.forEach(m => { inc(morning, m.cname);
+    (morningTimes.get(m.cname) || morningTimes.set(m.cname, []).get(m.cname)).push(m.t.getHours() * 60 + m.t.getMinutes()); });
+  const clock = min => `${pad(Math.floor(min / 60))}:${pad(Math.round(min % 60))}`;
+
+  const months = Array(12).fill(0), hours = Array(24).fill(0), wdays = Array(7).fill(0), perDay = counter(), myDays = new Set();
+  msgs.forEach(m => { months[m.t.getMonth()]++; hours[m.t.getHours()]++; wdays[(m.t.getDay()+6)%7]++; inc(perDay, dkey(m.t)); });
+  mine.forEach(m => myDays.add(dkey(m.t)));
+  const [busiestDay, busiestN] = topN(perDay, 1)[0];
+  const bc = counter(); msgs.forEach(m => { if (dkey(m.t) === busiestDay) inc(bc, m.cname); });
+  const st = myDays.size ? longestStreak(myDays) : { streak: 0, from: busiestDay, to: busiestDay };
+
+  const emoji = counter(); let emojiTotal = 0, words = 0;
+  mine.forEach(m => { if (m.type === T.TEXT || m.type === T.LINK) words += m.text.split(/\s+/).filter(Boolean).length;
+    for (const e of m.text.match(EMOJI) || []) { inc(emoji, e); emojiTotal++; } });
+  const voiceMine = mine.filter(m => m.type === T.VOICE);
+  const fast = people.slice(0, 10).filter(p => p.theirReply != null).sort((a,b) => a.theirReply - b.theirReply)[0];
+
+  return {
+    year: YEAR, total: msgs.length, sent: mine.length, received: msgs.length - mine.length,
+    directCount: msgs.filter(m => !m.group).length, groupCount: msgs.filter(m => m.group).length,
+    chats: byChat.size, topPeople: people.slice(0, 5), topGroups: groups.slice(0, 5), months, hours, wdays,
+    daysInYear: daysOfYear(YEAR), activeDays: myDays.size, ...st, busiestDay, busiestN,
+    busiestChat: { name: topN(bc, 1)[0][0], count: topN(bc, 1)[0][1] }, nightMine: mine.filter(m => m.t.getHours() < 5).length,
+    emoji: topN(emoji, 9).map(([e, c]) => ({ e, c })), emojiTotal, words,
+    voiceSent: voiceMine.length, voiceMinutes: Math.round(voiceMine.reduce((a, m) => a + m.dur, 0) / 60),
+    stickers: mine.filter(m => m.type === T.STICKER).length, photos: mine.filter(m => m.type === T.IMAGE).length,
+    videos: mine.filter(m => m.type === T.VIDEO || m.type === T.GIF).length, deleted: mine.filter(m => m.type === T.DELETED).length,
+    myReply: median(people.slice(0, 20).map(p => p.myReply).filter(x => x != null)),
+    fastest: fast && { name: fast.name, min: fast.theirReply },
+    first: mine[0] && { name: mine[0].cname, time: hm(mine[0].t), date: dkey(mine[0].t) },
+    nightTop: topN(night, 3).map(([name, c]) => ({ name, count: c, nights: nightDays.get(name).size })),
+    morningTop: topN(morning, 3).map(([name, c]) => ({ name, count: c, time: clock(median(morningTimes.get(name))) })),
+    mornings: firstToday.size,
+    seek: (() => { // ən çox yazışdığın 10 adamdan, ən azı 10 söhbəti olanlar
+      const el = people.slice(0, 10).filter(p => p.starts >= 10);
+      if (el.length < 2) return null;
+      const row = p => ({ name: p.name, me: p.startedByMe, starts: p.starts });
+      const bySeek = [...el].sort((a, b) => a.startedByMe - b.startedByMe);
+      return { rows: el.slice(0, 5).map(row), seeker: row(bySeek[0]), sought: row(bySeek.at(-1)) };
+    })(),
+    longest: longest && { name: longest.name, minutes: Math.round(longest.dur / 6e4), n: longest.n,
+      date: dkey(longest.start), from: hm(longest.start), to: hm(longest.end) },
+  };
+}
+
+function waSlides(D) {
+  const P = D.topPeople, G = D.topGroups;
+  const peakM = D.months.indexOf(Math.max(...D.months)), peakH = D.hours.indexOf(Math.max(...D.hours)), peakW = D.wdays.indexOf(Math.max(...D.wdays));
+  const sentPct = Math.round(D.sent / D.total * 100);
+  const [pName, pEmoji, pLine] =
+    D.nightMine / Math.max(D.sent, 1) > .1 ? ['Gecə Söhbətçisi', '🌙', 'Ən maraqlı söhbətlər hamı yatandan sonra başlayırdı.'] :
+    D.voiceSent > D.sent * .05 ? ['Səsli Mesaj Ustası', '🎙️', 'Yazmaq? Niyə, əgər danışmaq olarsa.'] :
+    D.groupCount > D.directCount ? ['Qrupların Ruhu', '🎉', 'Söhbət qrupda qızışırdısa, deməli sən də ordaydın.'] :
+    ['Sadiq Dost', '🤝', 'Az, amma düz adamla, uzun-uzun yazışdın.'];
+  const rankList = (items, sub) => `<ol class="rank">${items.map((x,i) => `
+    <li data-a="${i+2}"><span class="n">${i+1}</span>${ava(x.name)}
+    <div><div class="t">${esc(x.name)}</div><div class="s">${sub(x)}</div></div></li>`).join('')}</ol>`;
+  const S = [
+    { bg:'#25d366', fg:'#062d1b', html:`${blobs(['#075e54',40,52,58],['#dcf8c6',20,-8,6,'32%'])}
+      <div class="grow"></div><div class="kicker" data-a>Sənin ilin, sənin söhbətlərin</div>
+      <div class="huge mt1" data-a="2" style="font-size:19cqh">${D.year}</div><div class="big" data-a="3">Chat Recap</div>
+      <div class="txt mt2" data-a="4">${D.chats} yazışma, ${fmt(D.total)} mesaj. Gəl baxaq kimlə nə qədər danışmısan.</div>
+      <div class="grow"></div><div class="small" data-a="5">Toxun → irəli · Toxun ← geri · Space → fasilə</div>`},
+    { bg:'#062d1b', fg:'#fff', html:`${blobs(['#25d366',28,62,-4],['#34b7f1',20,-10,74])}
+      <div class="kicker" data-a>Bu il</div><div class="grow"></div>
+      ${count(D.total,'huge','2','color:#25d366')}<div class="big" data-a="3">mesaj</div>
+      <div class="txt mt2" data-a="4">Bunun <b>${fmt(D.sent)}</b>-ni sən yazdın, <b>${fmt(D.received)}</b>-ni sənə yazdılar.
+        Gündə orta hesabla ${Math.round(D.sent / D.daysInYear)} mesaj göndərdin.</div>
+      <div class="split mt3" data-a="5"><div style="background:#25d366;color:#062d1b" data-w="${sentPct}">Sən ${sentPct}%</div>
+        <div style="background:#34b7f1;color:#062d1b" data-w="${100-sentPct}">Onlar ${100-sentPct}%</div></div><div class="grow"></div>`},
+    D.words > 100 && { bg:'#dcf8c6', fg:'#062d1b', html:`${blobs(['#25d366',30,60,66,'40%'])}
+      <div class="kicker" data-a>Klaviatura isti idi</div><div class="grow"></div>
+      ${count(D.words)}<div class="big" data-a="3">söz yazdın</div>
+      <div class="txt mt2" data-a="4">Bu, təxminən <b>${comma(D.words / 80000)} roman</b> qədərdir 📚 (bir roman ~80 000 söz).</div><div class="grow"></div>`},
+    P.length && { bg:'#075e54', fg:'#fff', html:`${blobs(['#25d366',26,64,72],['#dcf8c6',14,4,10])}
+      <div class="kicker" data-a>№1 insanın</div><div class="grow"></div>
+      <div class="pop" style="align-self:flex-start">${ava(P[0].name, 22)}</div>
+      <div class="big mt3" data-a="3">${esc(P[0].name)}</div>
+      <div class="txt mt1" data-a="4"><b>${fmt(P[0].count)}</b> mesaj. Onun <b>${fmt(P[0].mine)}</b>-ni sən yazdın.</div>
+      <div class="stat2 mt3" data-a="5"><div><div class="small">Söhbəti başladan sən</div><div class="v">${P[0].startedByMe}%</div></div>
+        <div><div class="small">Səsli mesaj</div><div class="v">${fmt(P[0].voice)}</div></div></div><div class="grow"></div>`},
+    P.length > 1 && { bg:'#062d1b', fg:'#fff', html:`${blobs(['#25d366',20,72,82])}
+      <div class="kicker" data-a>Ən çox yazışdığın adamlar</div>
+      <div class="mt3">${rankList(P, x => `${fmt(x.count)} mesaj · ${x.startedByMe}%-ni sən başladın`)}</div><div class="grow"></div>`},
+    D.seek && { bg:'#ff8fb8', fg:'#2b0a1a', html:`${blobs(['#ff3d8b',26,64,-6])}
+      <div class="kicker" data-a>💘 Kim kimi daha çox axtarır?</div>
+      <div class="legend mt2" data-a="2"><span><i style="background:#2b0a1a"></i>Sən başladın</span><span><i style="background:rgba(255,255,255,.75)"></i>O başladı</span></div>
+      <div class="mt2">${D.seek.rows.map((r, i) => `<div class="bal" data-a="${Math.min(i + 2, 6)}"><div class="bt">${esc(r.name)}</div>
+        <div class="bb"><i style="--w:${Math.max(r.me, 12)}%">${r.me}%</i><span class="r">${100 - r.me}%</span></div></div>`).join('')}</div>
+      <div class="grow"></div>
+      <div class="stat2" data-a="7">
+        <div><div class="small">💘 Səni ən çox axtaran</div><div class="v" style="font-size:2.8cqh;white-space:normal;line-height:1.1">${esc(D.seek.seeker.name)}</div>
+          <div class="small">söhbətlərin ${100 - D.seek.seeker.me}%-ni o başladır</div></div>
+        <div><div class="small">🏃 Sənin ən çox axtardığın</div><div class="v" style="font-size:2.8cqh;white-space:normal;line-height:1.1">${esc(D.seek.sought.name)}</div>
+          <div class="small">söhbətlərin ${D.seek.sought.me}%-ni sən başladırsan</div></div></div>`},
+    G.length && { bg:'#34b7f1', fg:'#062d1b', html:`${blobs(['#fff',24,66,6,'34%'],['#075e54',22,-8,76])}
+      <div class="kicker" data-a>İlin qrupu</div><div class="grow"></div>
+      <div class="big" data-a="2">${esc(G[0].name)}</div><div class="txt mt1" data-a="3"><b>${fmt(G[0].count)}</b> mesaj, ${G[0].members} nəfər.</div>
+      <div class="stat2 mt3" data-a="4"><div><div class="small">Sənin mesajların</div><div class="v">${fmt(G[0].mine)}</div></div>
+        <div><div class="small">Qrupdakı yerin</div><div class="v">#${G[0].myRank ?? '—'}</div></div></div>
+      ${G[0].star ? `<div class="txt mt3" data-a="5">⭐ Ən səs-küylü üzv: <b>${esc(G[0].star.name)}</b> (${fmt(G[0].star.count)} mesaj)</div>` : ''}<div class="grow"></div>`},
+    G.length > 1 && { bg:'#062d1b', fg:'#fff', html:`${blobs(['#34b7f1',20,70,4])}
+      <div class="kicker" data-a>Top qrupların</div><div class="mt3">${rankList(G, x => `${fmt(x.count)} mesaj · sən #${x.myRank ?? '—'}`)}</div>
+      <div class="txt mt3" data-a="7">${G.filter(g => g.myRank === 1).length ? `${G.filter(g => g.myRank === 1).length} qrupda ən çox yazan <b>sən</b> idin 👑` : ''}</div><div class="grow"></div>`},
+    D.myReply != null && { bg:'#ffd23f', fg:'#062d1b', html:`${blobs(['#25d366',28,62,68,'36%'])}
+      <div class="kicker" data-a>Cavab sürəti</div><div class="grow"></div>
+      <div class="txt" data-a="2">Sənə yazanda adətən cavab verirdin</div>
+      <div class="big mt1" data-a="3" style="font-size:9cqh">${speed(D.myReply)}</div><div class="txt" data-a="3">ərzində ⚡</div>
+      ${D.fastest ? `<div class="mt3" data-a="4" style="display:flex;gap:3cqw;align-items:center">${ava(D.fastest.name,10)}
+        <div><div class="small">Sənə ən tez cavab verən</div><div class="mid" style="font-size:3.2cqh">${esc(D.fastest.name)}</div>
+        <div class="small">orta hesabla ${speed(D.fastest.min)}</div></div></div>` : ''}
+      <div class="small mt3" data-a="5">Mediana görə, 12 saatdan uzun fasilələr nəzərə alınmayıb.</div><div class="grow"></div>`},
+    D.longest && D.longest.minutes >= 20 && { bg:'#34b7f1', fg:'#062d1b', html:`${blobs(['#fff',26,62,-6,'36%'],['#075e54',20,-8,78])}
+      <div class="kicker" data-a>İlin ən uzun söhbəti</div><div class="grow"></div>
+      <div class="huge" data-a="2">${Math.floor(D.longest.minutes / 60)}:${pad(D.longest.minutes % 60)}</div>
+      <div class="big" data-a="3">${D.longest.minutes >= 60 ? 'saat' : 'dəqiqə'} fasiləsiz</div>
+      <div class="mt3" data-a="4" style="display:flex;gap:3cqw;align-items:center">${ava(D.longest.name, 10)}
+        <div><div class="small">${day(D.longest.date)}</div><div class="mid" style="font-size:3.4cqh">${esc(D.longest.name)} ilə</div></div></div>
+      <div class="stat2 mt3" data-a="5"><div><div class="small">Mesaj</div><div class="v">${fmt(D.longest.n)}</div></div>
+        <div><div class="small">Saat</div><div class="v" style="font-size:3.2cqh;white-space:normal;line-height:1.1">${D.longest.from} –<br>${D.longest.to}</div></div></div>
+      <div class="small mt2" data-a="6">Aralarında 30 dəqiqədən uzun fasilə olmayan mesajlar bir söhbət sayılıb.</div><div class="grow"></div>`},
+    D.morningTop.length && D.morningTop[0].count >= 3 && { bg:'#ffb347', fg:'#3a1d00', html:`${blobs(['#ffd23f',34,56,-8],['#ff7a59',18,-6,80,'34%'])}
+      <div class="kicker" data-a>☀️ Səhər salamı</div><div class="grow"></div>
+      <div class="txt" data-a="2">Günün ilk mesajını ən çox ona yazdın:</div>
+      <div class="pop mt2" style="align-self:flex-start">${ava(D.morningTop[0].name, 18)}</div>
+      <div class="big mt2" data-a="3">${esc(D.morningTop[0].name)}</div>
+      <div class="txt mt1" data-a="4"><b>${D.morningTop[0].count}</b> səhər — adətən saat <b>${D.morningTop[0].time}</b>-da.</div>
+      ${D.morningTop.length > 1 ? `<div class="small mt3" data-a="5">Sonra: ${D.morningTop.slice(1).map(x => `${esc(x.name)} (${x.count})`).join(' · ')}</div>` : ''}
+      <div class="grow"></div>`},
+    D.nightTop.length && D.nightTop[0].count >= 10 && { bg:'#0d0a26', fg:'#fff', html:`${blobs(['#3a2bff',30,58,-8],['#ffd23f',7,12,16])}
+      <div class="kicker" data-a>🌙 Gecə sirdaşın</div><div class="grow"></div>
+      <div class="txt" data-a="2">Hamı yatanda sən onunla yazışırdın:</div>
+      <div class="pop mt2" style="align-self:flex-start">${ava(D.nightTop[0].name, 18)}</div>
+      <div class="big mt2" data-a="3">${esc(D.nightTop[0].name)}</div>
+      <div class="txt mt1" data-a="4">Gecə 00:00–05:00 arası <b>${fmt(D.nightTop[0].count)}</b> mesaj, <b>${D.nightTop[0].nights}</b> fərqli gecə.</div>
+      ${D.nightTop.length > 1 ? `<div class="small mt3" data-a="5">Sonra: ${D.nightTop.slice(1).map(x => `${esc(x.name)} (${fmt(x.count)})`).join(' · ')}</div>` : ''}
+      <div class="grow"></div>`},
+    { bg:'#dcf8c6', fg:'#062d1b', html:`<div class="kicker" data-a>İlin ritmi</div>
+      <div class="big mt2" data-a="2">${AZ_M[peakM]}</div><div class="txt mt1" data-a="3">ən danışqan ayın idi: <b>${fmt(D.months[peakM])}</b> mesaj.</div>
+      <div class="grow"></div><div class="chart" data-a="4" style="color:#075e54;--peak:#25d366" data-bars="months"></div><div class="grow"></div>`},
+    { bg:'#0b1f2e', fg:'#fff', html:`${blobs(['#34b7f1',34,52,-10],['#25d366',12,6,30])}
+      <div class="kicker" data-a>Sənin söhbət şəxsiyyətin</div><div class="huge mt2" data-a="2" style="font-size:11cqh">${pEmoji}</div>
+      <div class="big mt1" data-a="3">${pName}</div>
+      <div class="txt mt1" data-a="4">${pLine} Ən aktiv saat <b>${pad(peakH)}:00</b>, gecə 00–05 arası isə <b>${fmt(D.nightMine)}</b> mesaj yazdın.</div>
+      <div class="grow"></div><div class="chart" data-a="5" style="color:#2f6f8f;--peak:#25d366;height:18cqh" data-bars="hours"></div><div class="grow"></div>`},
+    D.streak && { bg:'#25d366', fg:'#062d1b', html:`${blobs(['#062d1b',20,66,6,'28%'],['#dcf8c6',26,-8,74])}
+      <div class="kicker" data-a>Heç susmadın</div><div class="grow"></div>
+      ${count(D.streak)}<div class="big" data-a="3">gün ardıcıl</div>
+      <div class="txt mt2" data-a="4">${day(D.from)} – ${day(D.to)}. ${D.streak >= D.daysInYear - 1 ? 'İlin <b>hər günü</b> kiməsə yazdın.' : `Ümumilikdə ${D.activeDays} gün yazdın.`}</div>
+      <div class="stat2 mt3" data-a="5"><div><div class="small">Ən dolu gün</div><div class="v">${day(D.busiestDay)}</div></div>
+        <div><div class="small">O gün</div><div class="v">${fmt(D.busiestN)} mesaj</div></div></div>
+      <div class="small mt2" data-a="6">O günün əsas səhnəsi: <b>${esc(D.busiestChat.name)}</b> (${fmt(D.busiestChat.count)}). Ən çox ${AZ_W[peakW]} günləri yazışdın.</div><div class="grow"></div>`},
+    D.emoji.length && { bg:'#ffd23f', fg:'#062d1b', html:`${blobs(['#ff7a59',24,64,72])}
+      <div class="kicker" data-a>İlin emojisi</div><div class="grow"></div>
+      <div class="pop" style="font-size:22cqh;line-height:1">${D.emoji[0].e}</div>
+      <div class="big mt2" data-a="3">${fmt(D.emoji[0].c)} dəfə</div>
+      <div class="txt mt1" data-a="4">Ümumilikdə ${fmt(D.emojiTotal)} emoji göndərdin.${D.emoji.length > 1 ? ' Sonrakılar:' : ''}</div>
+      <div class="emojis mt2" data-a="5">${D.emoji.slice(1,9).map(x => `<span>${x.e}<em>${fmt(x.c)}</em></span>`).join('')}</div><div class="grow"></div>`},
+    { bg:'#075e54', fg:'#fff', html:`${blobs(['#25d366',22,70,4],['#34b7f1',16,-6,84])}
+      <div class="kicker" data-a>Səs, şəkil, stiker</div><div class="grow"></div>
+      <div style="font-size:8cqh" data-a="2">🎙️</div>${count(D.voiceSent,'huge','2','font-size:12cqh')}
+      <div class="mid" data-a="3">səsli mesaj göndərdin</div>
+      <div class="txt mt1" data-a="4">Təxminən <b>${fmt(D.voiceMinutes)} dəqiqə</b> (${comma(D.voiceMinutes/60)} saat) danışıq.</div>
+      <div class="stat2 mt3" data-a="5"><div><div class="small">📸 Şəkil</div><div class="v">${fmt(D.photos)}</div></div>
+        <div><div class="small">🧸 Stiker</div><div class="v">${fmt(D.stickers)}</div></div>
+        <div><div class="small">🎬 Video + GIF</div><div class="v">${fmt(D.videos)}</div></div>
+        <div><div class="small">🗑️ Silinmiş</div><div class="v">${fmt(D.deleted)}</div></div></div><div class="grow"></div>`},
+    D.first && D.first.date.endsWith('-01-01') && { bg:'#062d1b', fg:'#fff', html:`${blobs(['#ffd23f',26,60,60],['#25d366',14,6,12])}
+      <div class="kicker" data-a>İlin ilk mesajı</div><div class="grow"></div>
+      <div class="huge" data-a="2" style="color:#25d366">${D.first.time}</div>
+      <div class="txt mt2" data-a="3">1 Yanvar, saat ${D.first.time}. ${D.year}-in ilk mesajını bura yazdın:</div>
+      <div class="mt2" data-a="4" style="display:flex;gap:3cqw;align-items:center">${ava(D.first.name, 12)}<div class="big" style="font-size:5cqh">${esc(D.first.name)}</div></div>
+      <div class="grow"></div>`},
+    { bg:'#062d1b', fg:'#fff', cls:'summary', html:`
+      <div class="card" data-a style="background:linear-gradient(150deg,#25d366,#a8f0c6 55%,#ffd23f);color:#062d1b">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:2cqw">
+          <div class="big" style="font-size:5cqh">Chat ${D.year}</div><div style="font:700 2cqh 'Space Grotesk';text-align:right">${pEmoji} ${pName}</div></div>
+        <div class="cols mt3">
+          <div><h4>Top adamlar</h4><ol>${P.map(x => `<li>${esc(x.name)}</li>`).join('') || '<li>—</li>'}</ol></div>
+          <div><h4>Top qruplar</h4><ol>${G.map(x => `<li>${esc(x.name)}</li>`).join('') || '<li>—</li>'}</ol></div>
+          <div class="kv"><h4>Mesaj</h4><div class="v">${fmt(D.total)}</div></div>
+          <div class="kv"><h4>Söz</h4><div class="v">${fmt(D.words)}</div></div>
+          <div class="kv"><h4>Səsli mesaj</h4><div class="v">${fmt(D.voiceSent)}</div></div>
+          <div class="kv"><h4>İlin emojisi</h4><div class="v">${D.emoji[0]?.e ?? '—'}</div></div>
+        </div><div class="grow"></div><div style="font:700 1.8cqh 'Space Grotesk';opacity:.7">chat recap · ${D.year}</div>
+      </div>
+      <div class="btns"><button class="btn" data-act="share">⬇ Story kimi yüklə</button><button class="btn ghost" data-act="again" title="Yenidən">↺</button><button class="btn ghost" data-act="close" title="Başqa fayl">✕</button></div>`},
+  ];
+  const card = { year: D.year, brand: 'Chat Recap', emoji: pEmoji, title: `Chat ${D.year}`, persona: `${pEmoji} ${pName}`,
+    bg: '#062d1b', fg: '#062d1b', grad: ['#25d366', '#a8f0c6', '#ffd23f'],
+    lists: [['Top adamlar', P.map(x => x.name)], ['Top qruplar', G.map(x => x.name)]],
+    kvs: [['Mesaj', fmt(D.total)], ['Söz', fmt(D.words)], ['Səsli mesaj', fmt(D.voiceSent)], ['İlin emojisi', D.emoji[0]?.e ?? '—']] };
+  return { slides: S.filter(Boolean), data: D, card };
+}
+
+/* ====================== PAYLAŞIM ŞƏKLİ (1080×1920) ====================== */
+const FONT = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif", GROT = "'Space Grotesk', " + FONT;
+function loadImg(src) { return new Promise(ok => { const im = new Image(); im.crossOrigin = 'anonymous';
+  im.onload = () => ok(im.naturalWidth > 130 ? im : null); im.onerror = () => ok(null); im.src = src; }); }
+function ellipsis(x, t, w) { if (x.measureText(t).width <= w) return t; let a = [...t];
+  while (a.length && x.measureText(a.join('') + '…').width > w) a.pop(); return a.join('') + '…'; }
+function wrap(x, t, w, lines) { const out = []; let line = '';
+  for (const word of t.split(/\s+/)) { const tr = line ? line + ' ' + word : word;
+    if (x.measureText(tr).width <= w || !line) line = tr; else { out.push(line); line = word; } }
+  if (line) out.push(line); const r = out.slice(0, lines);
+  if (out.length > lines) r[lines - 1] = ellipsis(x, r[lines - 1] + ' …', w); return r.map(l => ellipsis(x, l, w)); }
+
+async function renderCard(c) {
+  try { await Promise.all([`900 100px Inter`, `800 40px Inter`, `700 30px "Space Grotesk"`].map(f => document.fonts.load(f))); } catch {}
+  const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  x.fillStyle = c.bg; x.fillRect(0, 0, W, H);
+  // dekorativ dairələr
+  x.globalAlpha = .35; x.fillStyle = c.grad[0]; x.beginPath(); x.arc(980, 120, 260, 0, 7); x.fill();
+  x.fillStyle = c.grad[2]; x.beginPath(); x.arc(80, 1830, 200, 0, 7); x.fill(); x.globalAlpha = 1;
+  // üst sətir
+  x.fillStyle = '#fff'; x.font = `700 34px ${GROT}`; x.textBaseline = 'alphabetic';
+  x.fillText(c.brand.toUpperCase(), 70, 105);
+  // kart
+  const cx = 60, cy = 150, cw = W - 120, ch = H - 150 - 150, P = 64;
+  const g = x.createLinearGradient(cx, cy, cx + cw, cy + ch); c.grad.forEach((col, i) => g.addColorStop(i / (c.grad.length - 1), col));
+  x.fillStyle = g; x.beginPath(); x.roundRect ? x.roundRect(cx, cy, cw, ch, 56) : x.rect(cx, cy, cw, ch); x.fill();
+  x.fillStyle = c.fg; const L = cx + P, IW = cw - 2 * P; let y = cy + P;
+  x.font = `900 118px ${FONT}`; y += 100; x.fillText(ellipsis(x, c.title, IW), L, y);
+  x.font = `700 42px ${GROT}`; y += 70; x.fillText(ellipsis(x, c.persona, IW), L, y);
+  y += 44; let drew = false;
+  if (c.thumb) { // YouTube: №1 kanalın şəkli (CORS olmasa, atlanır)
+    const im = await loadImg(`https://i.ytimg.com/vi/${c.thumb}/maxresdefault.jpg`) || await loadImg(`https://i.ytimg.com/vi/${c.thumb}/hqdefault.jpg`);
+    if (im) { const th = Math.round(IW * 9 / 16 * .78), tw = IW;
+      const sh = im.naturalWidth * 9 / 16, sy = (im.naturalHeight - sh) / 2; // 16:9 kəs
+      x.save(); x.beginPath(); x.roundRect ? x.roundRect(L, y, tw, th, 28) : x.rect(L, y, tw, th); x.clip();
+      const scale = Math.max(tw / im.naturalWidth, th / sh), dw = im.naturalWidth * scale, dh = sh * scale;
+      x.drawImage(im, 0, sy, im.naturalWidth, sh, L + (tw - dw) / 2, y + (th - dh) / 2, dw, dh); x.restore(); y += th + 30; drew = true; }
+  }
+  if (!drew && c.emoji) { x.font = `230px ${FONT}`; x.fillText(c.emoji, L - 10, y + 230); y += 290; }
+  // iki sütun: top siyahılar
+  const colW = (IW - 50) / 2; y += 40;
+  const listTop = y; let maxY = y;
+  c.lists.forEach(([h, items], k) => { const X = L + k * (colW + 50); let yy = listTop;
+    x.globalAlpha = .7; x.font = `700 28px ${GROT}`; x.fillText(h.toUpperCase(), X, yy); x.globalAlpha = 1; yy += 56;
+    (items.length ? items.slice(0, 5) : ['—']).forEach((t, i) => {
+      x.globalAlpha = .5; x.font = `800 38px ${FONT}`; x.fillText(String(i + 1), X, yy); x.globalAlpha = 1;
+      x.fillText(ellipsis(x, t, colW - 46), X + 46, yy); yy += 56; });
+    maxY = Math.max(maxY, yy); });
+  // 2×2 rəqəmlər
+  y = maxY + 40;
+  c.kvs.forEach(([h, v], i) => { const X = L + (i % 2) * (colW + 50), Y = y + Math.floor(i / 2) * 200;
+    x.globalAlpha = .7; x.font = `700 28px ${GROT}`; x.fillText(h.toUpperCase(), X, Y); x.globalAlpha = 1;
+    x.font = `900 92px ${FONT}`;
+    if (x.measureText(v).width <= colW) x.fillText(v, X, Y + 98);
+    else { x.font = `900 44px ${FONT}`; wrap(x, v, colW, 2).forEach((l, j) => x.fillText(l, X, Y + 62 + j * 50)); } });
+  // alt yazı
+  x.globalAlpha = .7; x.font = `700 30px ${GROT}`; x.fillText(`${c.brand.toLowerCase()} · ${c.year}`, L, cy + ch - P); x.globalAlpha = 1;
+  return await new Promise((ok, bad) => cv.toBlob(b => b ? ok(b) : bad(new Error('Şəkil yaradılmadı')), 'image/png'));
+}
+
+async function shareCard(btn) {
+  const label = btn.textContent; btn.textContent = 'Hazırlanır…';
+  const reset = t => { btn.textContent = t; setTimeout(() => btn.textContent = label, 2200); };
+  let blob; try { blob = await story.cardPromise; } catch { return reset('Alınmadı'); }
+  const file = new File([blob], `${story.card.brand.toLowerCase().replace(/\s+/g, '-')}-${story.card.year}.png`, { type: 'image/png' });
+  // telefonda paylaşım menyusu (Instagram story, WhatsApp...), kompüterdə birbaşa yükləmə
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return reset('Paylaşıldı ✓'); }
+    catch (e) { if (e.name === 'AbortError') return reset(label); }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  reset('Yükləndi ✓');
+}
+
+/* ====================== STORY MÜHƏRRİKİ ====================== */
+const DUR = 7000;
+const story = { slides: [], bars: [], cur: -1, paused: false, timer: null, startAt: 0, left: DUR, data: null };
+
+function play({ slides: S, data, card }, theme) {
+  const root = $('#slides'), barsEl = $('#bars');
+  root.innerHTML = ''; barsEl.innerHTML = '';
+  $('#brandName').textContent = theme.name; $('#dot').style.background = theme.dot;
+  S.forEach(s => {
+    const el = document.createElement('section');
+    el.className = 'slide ' + (s.cls || ''); el.style.background = s.bg; el.style.color = s.fg;
+    el.innerHTML = s.html; root.appendChild(el);
+    barsEl.insertAdjacentHTML('beforeend', '<i><b></b></i>');
+  });
+  root.querySelectorAll('[data-bars]').forEach(el => {
+    const key = el.dataset.bars, vals = data[key], max = Math.max(...vals, 1);
+    const lab = key === 'months' ? AZ_M.map(m => m.slice(0,3)) : vals.map((_,h) => h % 6 === 0 ? h : '');
+    el.innerHTML = vals.map((v,i) => `<div class="c ${v===max?'peak':''}"><b data-h="${v/max*100}"></b><span>${lab[i]}</span></div>`).join('');
+  });
+  root.querySelectorAll('[data-act]').forEach(b => b.onclick = e => { e.stopPropagation();
+    const a = b.dataset.act; a === 'again' ? go(0) : a === 'share' ? shareCard(b) : closeStory(); });
+  Object.assign(story, { slides: [...root.children], bars: [...barsEl.children].map(i => i.firstChild), cur: -1, paused: false, data, card });
+  story.cardPromise = renderCard(card); story.cardPromise.catch(e => console.error(e));
+  $('#pause').textContent = '❚❚';
+  $('#home').style.display = 'none'; $('#story').classList.add('on');
+  go(0);
+}
+function closeStory() {
+  clearTimeout(story.timer); story.cur = -1;
+  $('#story').classList.remove('on'); $('#home').style.display = ''; $('#file').value = '';
+}
+function animate(sl) {
+  sl.querySelectorAll('[data-count]').forEach(el => {
+    const end = +el.dataset.count, t0 = performance.now(), d = 1600;
+    const step = t => { const p = Math.min(1, (t-t0)/d); el.textContent = fmt(Math.round(end * (1 - Math.pow(1-p, 4)))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  setTimeout(() => {
+    sl.querySelectorAll('.chart b').forEach((b,i) => setTimeout(() => b.style.height = b.dataset.h + '%', i * 35));
+    sl.querySelectorAll('.split div').forEach(d => d.style.width = Math.max(d.dataset.w, 14) + '%');
+  }, 600);
+}
+function reset(sl) {
+  sl.querySelectorAll('.chart b').forEach(b => b.style.height = 0);
+  sl.querySelectorAll('.split div').forEach(d => d.style.width = 0);
+}
+function go(i) {
+  const { slides, bars } = story; if (!slides.length) return;
+  i = Math.max(0, Math.min(i, slides.length - 1));
+  if (story.cur >= 0) { slides[story.cur].classList.remove('on'); reset(slides[story.cur]); }
+  story.cur = i;
+  bars.forEach((b,k) => { b.style.transition = 'none'; b.style.width = k < i ? '100%' : '0'; });
+  slides[i].classList.add('on'); animate(slides[i]);
+  $('#phone').style.color = slides[i].style.color;
+  story.left = DUR; run();
+}
+function run() {
+  clearTimeout(story.timer);
+  const b = story.bars[story.cur]; void b.offsetWidth;
+  if (story.cur === story.slides.length - 1) { b.style.width = '100%'; return; }
+  if (story.paused) return;
+  b.style.transition = `width ${story.left}ms linear`; b.style.width = '100%';
+  story.startAt = performance.now();
+  story.timer = setTimeout(() => go(story.cur + 1), story.left);
+}
+function togglePause() {
+  story.paused = !story.paused; $('#pause').textContent = story.paused ? '▶' : '❚❚';
+  const b = story.bars[story.cur];
+  if (story.paused) { clearTimeout(story.timer); story.left -= performance.now() - story.startAt;
+    const w = getComputedStyle(b).width; b.style.transition = 'none'; b.style.width = w; }
+  else run();
+}
+
+/* ====================== hadisələr ====================== */
+const yearSel = $('#year'), nowY = new Date().getFullYear(), defY = new Date().getMonth() < 2 ? nowY - 1 : nowY;
+for (let y = nowY; y >= nowY - 6; y--) yearSel.insertAdjacentHTML('beforeend', `<option ${y === defY ? 'selected' : ''}>${y}</option>`);
+const drop = $('#drop');
+$('#file').addEventListener('change', e => e.target.files.length && handleFiles([...e.target.files]));
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => e.dataTransfer.files.length && handleFiles([...e.dataTransfer.files]));
+addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => e.preventDefault());
+
+$('#next').onclick = () => go(story.cur + 1);
+$('#prev').onclick = () => go(story.cur - 1);
+$('#pause').onclick = e => { e.stopPropagation(); togglePause(); };
+$('#close').onclick = e => { e.stopPropagation(); closeStory(); };
+addEventListener('keydown', e => {
+  if (story.cur < 0) return;
+  if (e.key === 'ArrowRight') go(story.cur + 1);
+  else if (e.key === 'ArrowLeft') go(story.cur - 1);
+  else if (e.key === 'Escape') closeStory();
+  else if (e.key === ' ') { e.preventDefault(); togglePause(); }
+});
+let tx = null;
+$('#story').addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+$('#story').addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) { e.preventDefault(); go(story.cur + (dx < 0 ? 1 : -1)); } tx = null; });
+window.recapLoad = handleFiles; // test üçün
+// yolu boşluqsuz, dəqiq kopyala (http/file səhifələrində clipboard API olmaya bilər — ehtiyat yol var)
+document.querySelectorAll('.cpb').forEach(btn => btn.addEventListener('click', async e => {
+  e.preventDefault();
+  const text = btn.previousElementSibling.textContent.trim();
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+  if (!ok) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch {} ta.remove(); }
+  btn.textContent = ok ? 'Kopyalandı ✓' : 'Əl ilə seç'; btn.classList.toggle('ok', ok);
+  setTimeout(() => { btn.textContent = 'Kopyala'; btn.classList.remove('ok'); }, 1800);
+}));
+</script>
+</body>
+</html>

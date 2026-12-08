@@ -1,0 +1,11 @@
+# Şəxsi məlumat faylları heç vaxt repoya düşməsin
+*.sqlite
+*.sqlite-*
+*.db
+*.zip
+*.json
+takeout*/
+Takeout/
+
+# macOS
+.DS_Store
