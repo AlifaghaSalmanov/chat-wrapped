@@ -45,24 +45,38 @@ Addım-addım təlimat səhifənin özündədir.
 
 ## Təhlükəsizdirmi? Özün yoxla
 
+**Brauzer özü qoruyur.** `index.html`-də [Content Security Policy](https://developer.mozilla.org/docs/Web/HTTP/CSP) var:
+
+```
+default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline';
+font-src data:; img-src https://i.ytimg.com; base-uri 'none'; form-action 'none'
+```
+
+Yəni kod nə yazsa da, brauzer səhifəyə `fetch`, XHR, WebSocket, `sendBeacon`, form göndərmə və kənar skript
+yükləməyə **icazə vermir**. Yeganə istisna: YouTube rejimində top videoların şəkilləri `i.ytimg.com`-dan göstərilir
+(Google bu ~15 videonun ID-sini və IP-ni görür; `Referer` göndərilmir). WhatsApp rejimində **heç bir** xarici sorğu yoxdur.
+Şriftlər də faylın içindədir.
+
 | Fayl | Nədir |
 |---|---|
 | `src.html` | Bütün tətbiq kodu (~80 KB) — oxunaqlıdır, istənilən AI-a və ya proqramçıya verib yoxlatmaq olar |
-| `vendor/` | [sql.js](https://github.com/sql-js/sql.js) 1.17.0 — brauzerdə SQLite oxumaq üçün, dəyişdirilməyib |
+| `vendor/` | [sql.js](https://github.com/sql-js/sql.js) 1.17.0 (dəyişdirilməyib) və `fonts/` — Inter, Space Grotesk (SIL OFL 1.1) |
 | `build.py` | `src.html` + `vendor/` → `index.html` |
-| `index.html` | Hazır tək fayl (`src.html` + sql.js) |
+| `tools/fetch_fonts.py` | Şriftləri Google Fonts-dan `vendor/fonts/`-a endirən bir dəfəlik skript |
+| `index.html` | Hazır tək fayl (`src.html` + sql.js + şriftlər) |
 | `docs/` | README şəkilləri (sintetik məlumatla) |
 
-1. **Kodu oxu:** `src.html`-də `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` axtar — istifadəçi faylı heç yerə göndərilmir.
-   Xarici sorğular yalnız bunlardır: Google Fonts şriftləri və YouTube video şəkilləri (`i.ytimg.com`).
-2. **sql.js rəsmidirmi:** `vendor/` faylları npm-dəki rəsmi `sql.js@1.17.0` paketi ilə eynidir:
+1. **CSP-ni yoxla:** `index.html`-in 5-ci sətri. `connect-src` yoxdur → `default-src 'none'` bütün şəbəkə sorğularını bağlayır.
+2. **Kodu oxu:** `src.html`-də `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` yoxdur — istifadəçi faylı heç yerə göndərilmir.
+3. **sql.js rəsmidirmi:** `vendor/` faylları npm-dəki rəsmi `sql.js@1.17.0` paketi ilə eynidir:
    ```
    sha256  d6a9cc234ef1104c49d5c3756bc5c85e312213e9d072fdcdb4523089a51d0fcd  vendor/sql-wasm.js
    sha256  6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765  vendor/sql-wasm.wasm
    ```
    Müqayisə: `npm pack sql.js@1.17.0` → `package/dist/` içindəki eyni adlı fayllar.
-3. **index.html həqiqətən bunlardan yığılıbmı:** `python3 build.py` işlət və `git diff index.html` boş olmalıdır.
-4. **Brauzerdə yoxla:** DevTools → Network açıq ikən faylı at — heç bir yükləmə (upload) sorğusu görünməyəcək.
+4. **index.html həqiqətən bunlardan yığılıbmı:** `python3 build.py` işlət və `git diff index.html` boş olmalıdır.
+5. **Brauzerdə yoxla:** DevTools → Network açıq ikən faylı at. WhatsApp-da heç bir sorğu, YouTube-da yalnız
+   `i.ytimg.com` şəkilləri (GET) görünəcək — heç bir yükləmə (upload) yoxdur.
 
 ## Məhdudiyyətlər
 

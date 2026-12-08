@@ -2,11 +2,13 @@
 <html lang="az">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src data:; img-src https://i.ytimg.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Recap — YouTube & WhatsApp ilin xülasəsi</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;600;800;900&display=swap');
+  /*__FONTS__*/
   * { box-sizing:border-box; margin:0; padding:0; }
   html,body { min-height:100%; background:#08080b; color:#fff;
     font-family:'Inter',system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; }
@@ -14,7 +16,7 @@
 
   /* ================= GİRİŞ EKRANI ================= */
   #home { max-width:760px; margin:0 auto; padding:56px 22px 80px; }
-  .logo { display:flex; align-items:center; gap:12px; font:700 15px 'Space Grotesk'; letter-spacing:.08em; text-transform:uppercase; opacity:.8; }
+  .logo { display:flex; align-items:center; gap:12px; font:700 15px 'Space Grotesk',system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; opacity:.8; }
   .logo i { width:14px; height:14px; border-radius:4px; background:linear-gradient(135deg,#ff0033,#ffc928); }
   .logo i + i { background:linear-gradient(135deg,#25d366,#34b7f1); border-radius:50%; margin-left:-6px; }
   h1 { font-weight:900; font-size:clamp(48px, 11vw, 92px); line-height:.9; letter-spacing:-.045em; margin:26px 0 18px; }
@@ -72,7 +74,7 @@
   .bars i { flex:1; height:3px; border-radius:3px; background:color-mix(in srgb, currentColor 28%, transparent); overflow:hidden; }
   .bars i b { display:block; height:100%; width:0; background:currentColor; }
   .brand { position:absolute; top:4.2cqh; left:4cqw; right:3cqw; z-index:30; display:flex; justify-content:space-between;
-    align-items:center; font:600 2.2cqh 'Space Grotesk'; letter-spacing:.02em; opacity:.9; }
+    align-items:center; font:600 2.2cqh 'Space Grotesk',system-ui,sans-serif; letter-spacing:.02em; opacity:.9; }
   .brand .nm { display:flex; align-items:center; gap:1.5cqw; }
   .brand .dot { width:2.2cqh; height:2.2cqh; border-radius:30%; }
   .brand button { background:none; border:0; color:inherit; cursor:pointer; opacity:.85; padding:.6cqh 1.4cqh; font-size:2.2cqh; }
@@ -88,7 +90,7 @@
   .slide.on .blob { animation:float 9s ease-in-out infinite alternate; }
   @keyframes float { to { transform:translate(6cqw,-4cqh) rotate(25deg) scale(1.08); } }
 
-  .kicker { font:700 2.3cqh 'Space Grotesk'; text-transform:uppercase; letter-spacing:.14em; opacity:.85; }
+  .kicker { font:700 2.3cqh 'Space Grotesk',system-ui,sans-serif; text-transform:uppercase; letter-spacing:.14em; opacity:.85; }
   .huge { white-space:nowrap; font-weight:900; font-size:15cqh; line-height:.88; letter-spacing:-.04em; }
   .big { font-weight:900; font-size:6.4cqh; line-height:1; letter-spacing:-.03em; overflow-wrap:anywhere; }
   .mid { font-weight:800; font-size:4cqh; line-height:1.08; letter-spacing:-.02em; overflow-wrap:anywhere; }
@@ -123,24 +125,24 @@
   .chart .c { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:.6cqh; }
   .chart .c b { width:100%; border-radius:.8cqh .8cqh .3cqh .3cqh; background:currentColor; height:0;
     transition:height 1s cubic-bezier(.2,.9,.2,1); }
-  .chart .c span { font:600 1.4cqh 'Space Grotesk'; opacity:.8; min-height:1.6cqh; }
+  .chart .c span { font:600 1.4cqh 'Space Grotesk',system-ui,sans-serif; opacity:.8; min-height:1.6cqh; }
   .chart .c.peak b { background:var(--peak,#fff); }
 
   .bal + .bal { margin-top:1.7cqh; }
   .bal .bt { font-weight:800; font-size:2.2cqh; margin-bottom:.6cqh; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .bb { position:relative; height:4.2cqh; border-radius:1.2cqh; background:rgba(255,255,255,.6); overflow:hidden; display:flex; align-items:center; }
   .bb i { position:absolute; left:0; top:0; bottom:0; width:0; background:#2b0a1a; color:#fff; display:flex; align-items:center;
-    padding-left:1.4cqh; font:700 1.8cqh 'Space Grotesk'; font-style:normal; white-space:nowrap; transition:width 1.2s cubic-bezier(.2,.9,.2,1) .5s; }
+    padding-left:1.4cqh; font:700 1.8cqh 'Space Grotesk',system-ui,sans-serif; font-style:normal; white-space:nowrap; transition:width 1.2s cubic-bezier(.2,.9,.2,1) .5s; }
   .slide.on .bb i { width:var(--w); }
-  .bb .r { margin-left:auto; padding-right:1.4cqh; font:700 1.8cqh 'Space Grotesk'; }
-  .legend { display:flex; gap:3cqw; font:700 1.6cqh 'Space Grotesk'; opacity:.8; }
+  .bb .r { margin-left:auto; padding-right:1.4cqh; font:700 1.8cqh 'Space Grotesk',system-ui,sans-serif; }
+  .legend { display:flex; gap:3cqw; font:700 1.6cqh 'Space Grotesk',system-ui,sans-serif; opacity:.8; }
   .legend i { display:inline-block; width:1.6cqh; height:1.6cqh; border-radius:.4cqh; margin-right:.8cqh; vertical-align:-.2cqh; }
   .chips { display:flex; flex-wrap:wrap; gap:1.2cqh; }
   .chips span { padding:1.1cqh 2.2cqh; border-radius:99px; font-weight:800; font-size:2.1cqh; background:rgba(0,0,0,.85); color:#fff; }
   .chips span em { font-style:normal; opacity:.6; font-weight:600; margin-left:.8cqh; }
   .emojis { display:grid; grid-template-columns:repeat(4,1fr); gap:1.4cqh; }
   .emojis span { background:rgba(0,0,0,.08); border-radius:2cqh; padding:1.4cqh 0; text-align:center; font-size:5cqh; line-height:1.1; }
-  .emojis em { display:block; font:700 1.6cqh 'Space Grotesk'; font-style:normal; opacity:.7; }
+  .emojis em { display:block; font:700 1.6cqh 'Space Grotesk',system-ui,sans-serif; font-style:normal; opacity:.7; }
 
   .split { display:flex; height:9cqh; border-radius:2cqh; overflow:hidden; font-weight:900; font-size:2.4cqh; }
   .split div { display:flex; align-items:center; padding:0 2.4cqh; white-space:nowrap; width:0; transition:width 1.2s cubic-bezier(.2,.9,.2,1) .4s; }
@@ -150,7 +152,7 @@
 
   .summary .card { flex:1; border-radius:3cqh; padding:4cqh 5cqw; display:flex; flex-direction:column; }
   .summary .cols { display:grid; grid-template-columns:1fr 1fr; gap:3cqh 5cqw; }
-  .summary h4 { font:700 1.7cqh 'Space Grotesk'; text-transform:uppercase; letter-spacing:.12em; margin-bottom:1cqh; opacity:.75; }
+  .summary h4 { font:700 1.7cqh 'Space Grotesk',system-ui,sans-serif; text-transform:uppercase; letter-spacing:.12em; margin-bottom:1cqh; opacity:.75; }
   .summary ol { list-style:none; font-weight:800; font-size:2.05cqh; line-height:1.45; }
   .summary ol li { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .summary ol li::before { content:counter(list-item) "  "; opacity:.5; }
@@ -519,7 +521,7 @@ function ytSlides(D) {
     { bg:'#0b0b0f', fg:'#fff', cls:'summary', html:`
       <div class="card" data-a style="background:linear-gradient(150deg,#ff0033,#ff5a1f 55%,#ffc928);color:#0b0b0f">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:2cqw">
-          <div class="big" style="font-size:5cqh">Recap ${D.year}</div><div style="font:700 2cqh 'Space Grotesk';text-align:right">${pEmoji} ${pName}</div></div>
+          <div class="big" style="font-size:5cqh">Recap ${D.year}</div><div style="font:700 2cqh 'Space Grotesk',system-ui,sans-serif;text-align:right">${pEmoji} ${pName}</div></div>
         <div class="cols mt3">
           <div><h4>Top kanallar</h4><ol>${C.map(x=>`<li>${esc(x.name)}</li>`).join('')}</ol></div>
           <div><h4>Top sənətçilər</h4><ol>${A.map(x=>`<li>${esc(x.name)}</li>`).join('') || '<li>—</li>'}</ol></div>
@@ -527,7 +529,7 @@ function ytSlides(D) {
           <div class="kv"><h4>Saat (təxm.)</h4><div class="v">${fmt(hours)}</div></div>
           <div class="kv"><h4>Ardıcıl gün</h4><div class="v">${D.streak}</div></div>
           <div class="kv"><h4>İlin mahnısı</h4><div style="font-weight:900;font-size:2.4cqh;line-height:1.15">${esc(D.topSongs[0]?.title ?? '—')}</div></div>
-        </div><div class="grow"></div><div style="font:700 1.8cqh 'Space Grotesk';opacity:.7">youtube recap · ${D.year}</div>
+        </div><div class="grow"></div><div style="font:700 1.8cqh 'Space Grotesk',system-ui,sans-serif;opacity:.7">youtube recap · ${D.year}</div>
       </div>
       <div class="btns"><button class="btn" data-act="share">⬇ Story kimi yüklə</button><button class="btn ghost" data-act="again" title="Yenidən">↺</button><button class="btn ghost" data-act="close" title="Başqa fayl">✕</button></div>`},
   ];
@@ -809,7 +811,7 @@ function waSlides(D) {
     { bg:'#062d1b', fg:'#fff', cls:'summary', html:`
       <div class="card" data-a style="background:linear-gradient(150deg,#25d366,#a8f0c6 55%,#ffd23f);color:#062d1b">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:2cqw">
-          <div class="big" style="font-size:5cqh">Chat ${D.year}</div><div style="font:700 2cqh 'Space Grotesk';text-align:right">${pEmoji} ${pName}</div></div>
+          <div class="big" style="font-size:5cqh">Chat ${D.year}</div><div style="font:700 2cqh 'Space Grotesk',system-ui,sans-serif;text-align:right">${pEmoji} ${pName}</div></div>
         <div class="cols mt3">
           <div><h4>Top adamlar</h4><ol>${P.map(x => `<li>${esc(x.name)}</li>`).join('') || '<li>—</li>'}</ol></div>
           <div><h4>Top qruplar</h4><ol>${G.map(x => `<li>${esc(x.name)}</li>`).join('') || '<li>—</li>'}</ol></div>
@@ -817,7 +819,7 @@ function waSlides(D) {
           <div class="kv"><h4>Söz</h4><div class="v">${fmt(D.words)}</div></div>
           <div class="kv"><h4>Səsli mesaj</h4><div class="v">${fmt(D.voiceSent)}</div></div>
           <div class="kv"><h4>İlin emojisi</h4><div class="v">${D.emoji[0]?.e ?? '—'}</div></div>
-        </div><div class="grow"></div><div style="font:700 1.8cqh 'Space Grotesk';opacity:.7">chat recap · ${D.year}</div>
+        </div><div class="grow"></div><div style="font:700 1.8cqh 'Space Grotesk',system-ui,sans-serif;opacity:.7">chat recap · ${D.year}</div>
       </div>
       <div class="btns"><button class="btn" data-act="share">⬇ Story kimi yüklə</button><button class="btn ghost" data-act="again" title="Yenidən">↺</button><button class="btn ghost" data-act="close" title="Başqa fayl">✕</button></div>`},
   ];
