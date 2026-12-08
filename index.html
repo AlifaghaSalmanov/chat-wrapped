@@ -1302,7 +1302,10 @@ const isInstagram = o => o && !Array.isArray(o) && Array.isArray(o.participants)
 // Meta ixracında UTF-8 baytları latin-1 simvolları kimi yazılır ("Ã¶" → "ö", "ð\x9f\x98\x82" → 😂)
 const igFix = s => { if (typeof s !== 'string' || !/[À-ÿ]/.test(s) || /[^\u0000-ÿ]/.test(s)) return s ?? '';
   try { return new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(s, c => c.charCodeAt(0))); } catch { return s; } };
-const IG_NOISE = /^(Reacted .+ to your message|.+ liked a message|Liked a message|.+ sent an attachment\.|You sent an attachment\.|.+ started a video chat|Video chat ended|.+ missed a video chat|.+ created the group\.?|.+ added .+ to the group\.?|.+ left the group\.?|.+ named the group .+)$/i;
+// reaksiya/sistem bildirişləri — mesaj deyil
+const IG_NOISE = /^(Reacted .+ to your message|.+ reacted .+ to your message|.+ liked a message|Liked a message|.+ started a video chat|.+ started an audio call|Video chat ended|Audio call ended|.+ missed a video chat|.+ missed an audio call|.+ created the group\.?|.+ added .+ to the group\.?|.+ removed .+ from the group\.?|.+ left the group\.?|.+ named the group .+|.+ changed the group photo\.?)$/i;
+// "X sent an attachment." — reels/post paylaşımı (share) və ya ixraca düşməyən media: mesajdır, amma mətni yox
+const IG_ATTACH = /^.+ sent an attachment\.$/i;
 function igLoad(threads, YEAR, myName) {
   // eyni söhbətin message_1, message_2… hissələrini birləşdir
   const byPath = new Map();
@@ -1326,11 +1329,13 @@ function igLoad(threads, YEAR, myName) {
     if (group) msgs.members.set(key, t.participants.length);
     for (const m of t.messages) {
       const ts = +m.timestamp_ms; if (!(ts >= from && ts < to)) continue;
-      const text = igFix(m.content || ''), sender = igFix(m.sender_name || '');
-      if (IG_NOISE.test(text) && !m.photos && !m.videos && !m.audio_files) continue;
+      let text = igFix(m.content || '').trim(); const sender = igFix(m.sender_name || '');
+      const media = m.photos || m.videos || m.audio_files || m.gifs || m.sticker || m.share;
+      if (IG_NOISE.test(text) && !media) continue;
+      const attach = IG_ATTACH.test(text); if (attach) text = ''; // paylaşılan reelsin başlığı sənin sözün deyil
       const isMe = !!me && sender === me;
       const type = m.is_unsent ? T.DELETED : m.audio_files ? T.VOICE : m.gifs ? T.GIF : m.sticker ? T.STICKER
-        : m.videos ? T.VIDEO : m.photos ? T.IMAGE : m.share ? T.LINK : T.TEXT;
+        : m.videos ? T.VIDEO : m.photos ? T.IMAGE : m.share ? T.LINK : attach ? T.DOC : T.TEXT;
       msgs.push({ t: new Date(ts), me: isMe, type, text, chat: key, group, cname,
         sender: isMe ? 'Sən' : group ? (sender || 'Naməlum') : cname, sid: sender || undefined, dur: type === T.VOICE ? null : 0 });
     }
