@@ -1,6 +1,6 @@
-# Chat Wrapped — WhatsApp və YouTube üçün öz Wrapped-in
+# Chat Wrapped — WhatsApp, iMessage, Telegram, Instagram və YouTube üçün öz Wrapped-in
 
-WhatsApp yazışmalarını və ya YouTube tarixçəni at, Spotify Wrapped kimi hekayə şəklində ilin xülasəsini gör.
+WhatsApp, iMessage, Telegram, Instagram yazışmalarını və ya YouTube tarixçəni at, Spotify Wrapped kimi hekayə şəklində ilin xülasəsini gör.
 
 🔒 **Fayl heç yerə yüklənmir.** Bütün hesablama sənin brauzerində aparılır; server yoxdur.
 
@@ -15,6 +15,11 @@ WhatsApp yazışmalarını və ya YouTube tarixçəni at, Spotify Wrapped kimi h
 Mesaj və söz sayı, ən çox yazışdığın adamlar və qruplar, kim kimi daha çox axtarır,
 cavab sürəti, ilin ən uzun söhbəti, səhər salamı, gecə sirdaşı, aylıq və saatlıq ritm, ardıcıl günlər,
 ilin emojisi, səsli mesajlar, şəkillər, stikerlər.
+
+### iMessage, Telegram və Instagram
+
+WhatsApp ilə eyni slaydlar, öz rəngləri ilə. iMessage-də səsli mesajların müddəti bazada olmadığı üçün yalnız sayı göstərilir;
+reaksiyalar (tapback) mesaj sayılmır. Telegram-da kanallar və botlar nəzərə alınmır. Instagram-da reaksiya bildirişləri sayılmır. Hər mənbədə heç yazmadığın fərdi söhbətlər (bildiriş, SMS kodu, bot) çıxarılır.
 
 ![WhatsApp recap slaydları](docs/whatsapp.webp)
 ![WhatsApp recap slaydları](docs/whatsapp-2.webp)
@@ -38,7 +43,10 @@ Sonda yekun kartı **1080×1920 story şəkli** kimi yükləmək / paylaşmaq ol
 
 | Mənbə | Fayl |
 |---|---|
-| WhatsApp (Mac tətbiqi) | `~/Library/Group Containers/group.net.whatsapp.WhatsApp.shared/ChatStorage.sqlite` |
+| WhatsApp (Mac tətbiqi) | `~/Library/Group Containers/group.net.whatsapp.WhatsApp.shared/ChatStorage.sqlite` (+ tövsiyə: eyni qovluqdakı `ContactsV2.sqlite` — qrupda eyni adamın köhnə nömrə və yeni gizli ID (`@lid`) sətirlərini birləşdirir, adları göstərir) |
+| iMessage (Mac) | `~/Library/Messages/chat.db` (+ adlar üçün istəyə görə Contacts → File → Export → vCard `.vcf`) |
+| Telegram | Telegram Desktop (Settings → Advanced) və ya Mac tətbiqi → Export Telegram Data → **Machine-readable JSON** → `result.json` (və ya tək söhbətin ixracı) |
+| Instagram | Accounts Center → Download your information → Messages → Format **JSON** → alınan `.zip` (açmadan) |
 | YouTube | [Google Takeout](https://takeout.google.com/settings/takeout/custom/youtube) — history formatı **JSON** — alınan `.zip` |
 
 Addım-addım təlimat səhifənin özündədir.
@@ -54,7 +62,7 @@ font-src data:; img-src https://i.ytimg.com; base-uri 'none'; form-action 'none'
 
 Yəni kod nə yazsa da, brauzer səhifəyə `fetch`, XHR, WebSocket, `sendBeacon`, form göndərmə və kənar skript
 yükləməyə **icazə vermir**. Yeganə istisna: YouTube rejimində top videoların şəkilləri `i.ytimg.com`-dan göstərilir
-(Google bu ~15 videonun ID-sini və IP-ni görür; `Referer` göndərilmir). WhatsApp rejimində **heç bir** xarici sorğu yoxdur.
+(Google bu ~15 videonun ID-sini və IP-ni görür; `Referer` göndərilmir). WhatsApp, iMessage, Telegram və Instagram rejimlərində **heç bir** xarici sorğu yoxdur.
 Şriftlər də faylın içindədir.
 
 | Fayl | Nədir |
@@ -75,7 +83,7 @@ yükləməyə **icazə vermir**. Yeganə istisna: YouTube rejimində top videola
    ```
    Müqayisə: `npm pack sql.js@1.17.0` → `package/dist/` içindəki eyni adlı fayllar.
 4. **index.html həqiqətən bunlardan yığılıbmı:** `python3 build.py` işlət və `git diff index.html` boş olmalıdır.
-5. **Brauzerdə yoxla:** DevTools → Network açıq ikən faylı at. WhatsApp-da heç bir sorğu, YouTube-da yalnız
+5. **Brauzerdə yoxla:** DevTools → Network açıq ikən faylı at. WhatsApp/iMessage/Telegram/Instagram-da heç bir sorğu, YouTube-da yalnız
    `i.ytimg.com` şəkilləri (GET) görünəcək — heç bir yükləmə (upload) yoxdur.
 
 ## Məhdudiyyətlər
